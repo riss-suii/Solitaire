@@ -34,40 +34,6 @@ public class Deck {
     }
 
     /**
-     * Returns true if the deck holds that card.
-     *
-     * @param card the card to look for
-     * @return true if the deck holds that card
-     */
-    public boolean contains(Card card) {
-        return cards.contains(card);
-    }
-
-    /**
-     * Removes and returns the top card.
-     *
-     * @return the top card
-     * @throws IllegalStateException if the deck is empty
-     */
-    public Card deal() {
-        if (cards.isEmpty()) {
-            throw new IllegalStateException("The deck is empty.");
-        }
-        return cards.removeFirst();
-    }
-
-    /**
-     * Removes and returns every remaining card, top first.
-     *
-     * @return the cards that were left; the deck is empty afterwards
-     */
-    public List<Card> drain() {
-        List<Card> rest = new ArrayList<>(cards);
-        cards.clear();
-        return rest;
-    }
-
-    /**
      * Returns the number of cards in the deck.
      *
      * @return the number of cards in the deck
