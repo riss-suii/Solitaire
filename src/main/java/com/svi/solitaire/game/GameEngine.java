@@ -4,7 +4,7 @@ import com.svi.solitaire.constants.PlayLimits;
 import com.svi.solitaire.enums.GameStatus;
 import com.svi.solitaire.enums.MoveType;
 import com.svi.solitaire.rules.GameRules;
-import com.svi.solitaire.strategy.PlayerView;
+import com.svi.solitaire.strategy.PlayerMemory;
 import com.svi.solitaire.strategy.RuleBasedPlayer;
 import com.svi.solitaire.models.BoardMove;
 
@@ -13,8 +13,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Controls one game from start to finish, one move at a time. Before each move the player is shown
- * only a {@link PlayerView}, never the hidden cards. Stateless, so it can be shared across threads.
+ * Controls one game from start to finish, one move at a time. Before each move the player gets the
+ * board and a {@link PlayerMemory}; it only reads what a real player could see. Stateless, so it can be shared across threads.
  */
 public class GameEngine {
 
@@ -58,9 +58,9 @@ public class GameEngine {
     /**
      * Creates an engine.
      *
-     * @param player   chooses each move from a {@link PlayerView}
+     * @param player   chooses each move from the board and its memory
      * @param executor applies the chosen moves
-     * @param rules    validates moves and detects a win
+     * @param rules    detects a win
      */
     public GameEngine(RuleBasedPlayer player, MoveExecutor executor, GameRules rules) {
         this.player = player;
@@ -75,7 +75,6 @@ public class GameEngine {
      * @param state    the dealt game; it is modified as the game is played
      * @param listener told about every move, or null for none
      * @return how the game ended and how many moves were made
-     * @throws IllegalStateException if the player picks a move the rules do not allow
      */
     public Outcome play(GameState state, Listener listener) {
         Listener events = listener == null ? SILENT : listener;
@@ -84,19 +83,16 @@ public class GameEngine {
         int moves = 0;
 
         while (!rules.isWon(state) && moves < PlayLimits.MAX_GAME_MOVES) {
-            int seen = visits.merge(state.exactFingerprint(), 1, Integer::sum);
+            int seen = visits.merge(PositionHasher.hash(state), 1, Integer::sum);
             if (seen > PlayLimits.MAX_POSITION_REPEATS) {
                 break;
             }
             // the same position again means the stock has been through a full cycle with nothing to play
-            Optional<BoardMove> choice = player.nextMove(PlayerView.of(state, stockSeen), seen > 1);
+            Optional<BoardMove> choice = player.nextMove(state, new PlayerMemory(stockSeen, seen > 1));
             if (choice.isEmpty()) {
                 break;
             }
             BoardMove move = choice.get();
-            if (!rules.isValid(state, move)) {
-                throw new IllegalStateException("Player chose an illegal move: " + move);
-            }
             events.beforeMove(++moves, move, state);
             executor.execute(state, move);
             if (move.type() == MoveType.RECYCLE) {
