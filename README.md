@@ -54,8 +54,8 @@ The program asks for a deck file first, then walks through these menus:
 1. **Draw mode**: `1` or `3` cards per draw.
 2. **Shuffle**: Random, Perfect In, Perfect Out or No shuffle. The perfect shuffles ask how many times to shuffle (1 to 52).
 3. **Mode**:
-   - *Watch one game*: choose whether to print the board after every move.
-   - *Run a simulation*: choose how many games to play (up to 100,000 for a random shuffle).
+    - *Watch one game*: choose whether to print the board after every move.
+    - *Run a simulation*: choose how many games to play (up to 100,000 for a random shuffle).
 4. **Play again**: same deck, another deck file, or quit.
 
 Notes on simulations:
@@ -115,11 +115,12 @@ So you can type `input.txt` for a bundled file or `C:\decks\mydeck.txt` for your
 
 The files in `src/main/resources`:
 
-| File                    | Contents                                                                             |
-|-------------------------|--------------------------------------------------------------------------------------|
-| `input.txt`, `wrongformat.txt` | Valid 52-card decks in suit order                                                    |
-| `duplicate.txt`             | Invalid on purpose: contains `D-A` twice (the program reports a duplicate card)      |
-| `empty.txt`              | Invalid on purpose: contains `D-` with no rank (the program reports an invalid card) |
+| File              | Contents                                                                                    |
+|-------------------|---------------------------------------------------------------------------------------------|
+| `input.txt`       | A valid 52-card deck, in suit order                                                         |
+| `wrongformat.txt` | Invalid on purpose: contains `-D-A` (the program reports an invalid card)                   |
+| `duplicate.txt`   | Invalid on purpose: contains `D-A` twice (the program reports a duplicate card)             |
+| `empty.txt`       | Invalid on purpose: an empty file (the program reports an invalid number of cards, 0 found) |
 
 A deck is rejected if a card is badly written, appears twice, or the total is not exactly 52.
 
@@ -133,10 +134,13 @@ A deck is rejected if a card is badly written, appears twice, or the total is no
 4. Move a King from the waste into an empty column.
 5. Empty a column, but only when a King is ready to fill it.
 6. Play the waste card onto the tableau.
-7. Draw from the stock, only when nothing else is possible.
+7. When stuck (the position keeps repeating, or no card in the stock or waste can ever be played), take moves it
+   normally avoids: put a tableau or waste card on the foundation even if it might still be needed, shift part
+   of a run to uncover a card the foundation can take, or empty a column even though no King is ready.
+8. Draw from the stock, only when nothing else is possible. After every draw it can turn the waste back into
+   the stock; neither is done when no card in the talon could ever be played.
 
-If the same position comes up again, the player gets more willing to take moves it normally avoids, such as
-putting a card on the foundation early. A game ends when it is won, when no move is left, when a position
+A game ends when it is won, when no move is left, when a position
 has repeated more than twice, or after 2,000 moves (see `PlayLimits`).
 
 ## Project structure
@@ -149,12 +153,16 @@ src/main/java/com/svi/solitaire
 ├── models/                   Card, Deck, BoardMove
 │   └── piles/                TableauPile, Foundation, Talon (stock + waste as a list and a pointer)
 ├── rules/                    GameRules: what is legal, and when the game is won
-├── game/                     GameLauncher (menus), GameEngine (plays one game), GameInitializer (deal),
-│                             GameState (the position), MoveExecutor (applies moves)
-├── strategy/                 RuleBasedPlayer (chooses moves), PlayerView (what the player may see)
-├── shuffle/                  ShuffleStrategy and its implementations, ShuffleFactory
+├── game/                     GameLauncher (menus), GameMode (a way of playing) with WatchMode and
+│                             SimulationMode, ShuffleOption (the shuffle menu), GameEngine (plays one game),
+│                             GameInitializer (deal), GameState (the position), PositionHasher
+│                             (position fingerprint), MoveExecutor (applies moves, owns the talon logic)
+├── strategy/                 RuleBasedPlayer (asks the rules in order) with MoveRule (the rules, most wanted
+│                             first), BoardScan, BoardAnalysis, Situation, BestMove and PlayerMemory
+├── shuffle/                  ShuffleStrategy, RandomShuffle, PerfectShuffle (in/out), NoShuffle, ShuffleFactory
 ├── simulation/               SimulationRunner, SimulationStatistics
-├── io/                       ConsoleDisplay (output), InputHandler (input), FileLoader, DeckLoadException
+├── io/                       ConsoleDisplay (menus, steps, results), BoardRenderer, MoveDescriber,
+│                             ConsoleStyle, SimulationDisplay, InputHandler, FileLoader, DeckLoadException
 └── util/                     CardFactory (shared Card instances)
 ```
 
@@ -162,12 +170,9 @@ Design notes:
 
 - **Separation of concerns**: `GameState` only stores a position, `GameRules` decides what is legal,
   `MoveExecutor` changes the state, and `GameEngine` runs the loop.
-- **Talon is plain data**: `Talon` is just a list of cards and a pointer with getters and setters. Drawing,
-  recycling and taking the waste card, and the checks for them, live in `MoveExecutor`. The setter refuses
-  a pointer outside the list, but otherwise callers must keep the pointer and the list consistent.
 - **Dependency injection**: `GameLauncher.launch` builds the whole object graph. Output streams, input and random
   sources are passed in, so each part can be tested on its own.
-- **Compact state**: foundations are stored as four heights, and the stock and waste share one list with a pointer,
+- **Compact state**: foundations are stored as four heights, and the stock and waste share one list with a pointer (`Talon` is plain data; `MoveExecutor` moves the pointer),
   so drawing and recycling never copy cards.
 - **Thread-safe simulation**: the engine and player hold no per-game state, and each simulated game gets its own
   random generator.
@@ -184,4 +189,4 @@ or, without Maven:
 javadoc -d docs -sourcepath src/main/java -subpackages com.svi.solitaire
 ```
 
-The HTML is written to `target/reports/apidocs` (Maven) or `docs` (plain `javadoc`).
+The HTML is written under `target` (Maven, in an `apidocs` folder) or to `docs` (plain `javadoc`).
