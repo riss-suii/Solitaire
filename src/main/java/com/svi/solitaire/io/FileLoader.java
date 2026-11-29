@@ -14,6 +14,8 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.StringTokenizer;
 
 /**
@@ -86,6 +88,7 @@ public class FileLoader {
     private Deck readCards(BufferedReader reader) throws IOException, DeckLoadException {
         int expected = GameConstants.TOTAL_CARDS;
         Deck deck = new Deck();
+        Set<Card> seen = new HashSet<>();   // O(1) duplicate check
         String line;
         while ((line = reader.readLine()) != null) {
             if (line.trim().isEmpty()) {
@@ -94,7 +97,7 @@ public class FileLoader {
             StringTokenizer tokenizer = new StringTokenizer(line, ",");
             while (tokenizer.hasMoreTokens()) {
                 Card card = parseCard(tokenizer.nextToken().trim());
-                if (deck.contains(card)) {
+                if (!seen.add(card)) {
                     throw new DeckLoadException("Duplicate card detected: " + card + ".");
                 }
                 if (deck.count() == expected) {
