@@ -7,7 +7,7 @@ import com.svi.solitaire.enums.Suit;
 /**
  * An immutable playing card: a rank and a suit. Use {@code CardFactory} to get the shared instances.
  */
-public class Card implements Comparable<Card> {
+public final class Card implements Comparable<Card> {
     private final Rank rank;
     private final Suit suit;
 
