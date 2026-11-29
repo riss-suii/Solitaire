@@ -6,44 +6,50 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Parent of the deterministic "faro" shuffles. The deck is cut exactly in half and the halves are
- * interleaved one card at a time. Subclasses only decide which half supplies the first card:
+ * The deterministic "faro" shuffles. The deck is cut exactly in half and the halves are interleaved
+ * one card at a time. Which half supplies the first card of each pair decides the kind:
  * <ul>
- *   <li>out-shuffle: the top card stays on top</li>
- *   <li>in-shuffle: the top card ends up second</li>
+ *   <li>{@linkplain #out(int) out-shuffle}: the top card stays on top</li>
+ *   <li>{@linkplain #in(int) in-shuffle}: the top card ends up second</li>
  * </ul>
  * The shuffle can be repeated {@code rounds} times.
  */
-public abstract class PerfectShuffle implements ShuffleStrategy {
+public final class PerfectShuffle implements ShuffleStrategy {
 
     private final int rounds;
+    private final boolean topHalfFirst;
+    private final String baseName;
 
-    /**
-     * Creates a shuffle that is repeated the given number of times.
-     *
-     * @param rounds how many times the deck is shuffled, at least 1
-     * @throws IllegalArgumentException if rounds is less than 1
-     */
-    protected PerfectShuffle(int rounds) {
+    private PerfectShuffle(int rounds, boolean topHalfFirst, String baseName) {
         if (rounds < 1) {
             throw new IllegalArgumentException("rounds must be >= 1, got " + rounds);
         }
         this.rounds = rounds;
+        this.topHalfFirst = topHalfFirst;
+        this.baseName = baseName;
     }
 
     /**
-     * Tells which half supplies the first card of each pair.
+     * Creates an in-shuffle: the original top card moves to the second position.
      *
-     * @return true when the card from the top half is placed first in each pair
+     * @param rounds how many times the deck is shuffled, at least 1
+     * @return the shuffle
+     * @throws IllegalArgumentException if rounds is less than 1
      */
-    protected abstract boolean topHalfFirst();
+    public static PerfectShuffle in(int rounds) {
+        return new PerfectShuffle(rounds, false, "Perfect In");
+    }
 
     /**
-     * The name of the shuffle without its number of rounds.
+     * Creates an out-shuffle: the original top card stays on top.
      *
-     * @return the base name, for example {@code Perfect In}
+     * @param rounds how many times the deck is shuffled, at least 1
+     * @return the shuffle
+     * @throws IllegalArgumentException if rounds is less than 1
      */
-    protected abstract String baseName();
+    public static PerfectShuffle out(int rounds) {
+        return new PerfectShuffle(rounds, true, "Perfect Out");
+    }
 
     @Override
     public List<Card> shuffle(List<Card> cards) {
@@ -61,8 +67,8 @@ public abstract class PerfectShuffle implements ShuffleStrategy {
         int half = cards.size() / 2;
         List<Card> top = cards.subList(0, half);
         List<Card> bottom = cards.subList(half, cards.size());
-        List<Card> first = topHalfFirst() ? top : bottom;
-        List<Card> second = topHalfFirst() ? bottom : top;
+        List<Card> first = topHalfFirst ? top : bottom;
+        List<Card> second = topHalfFirst ? bottom : top;
 
         List<Card> result = new ArrayList<>(cards.size());
         for (int i = 0; i < half; i++) {
@@ -74,6 +80,6 @@ public abstract class PerfectShuffle implements ShuffleStrategy {
 
     @Override
     public String getName() {
-        return baseName() + " (" + rounds + (rounds == 1 ? " round)" : " rounds)");
+        return baseName + " (" + rounds + (rounds == 1 ? " round)" : " rounds)");
     }
 }

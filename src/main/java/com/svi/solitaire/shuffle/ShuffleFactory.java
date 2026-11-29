@@ -54,7 +54,7 @@ public class ShuffleFactory {
      * @return the shuffle
      */
     public ShuffleStrategy perfectIn(int rounds) {
-        return new PerfectInShuffle(rounds);
+        return PerfectShuffle.in(rounds);
     }
 
     /**
@@ -64,6 +64,6 @@ public class ShuffleFactory {
      * @return the shuffle
      */
     public ShuffleStrategy perfectOut(int rounds) {
-        return new PerfectOutShuffle(rounds);
+        return PerfectShuffle.out(rounds);
     }
 }
