@@ -39,6 +39,26 @@ public class InputHandler {
     }
 
     /**
+     * Asks for 1 or 3 cards per draw. Repeats until valid input is entered.
+     *
+     * @return 1 or 3
+     * @throws InputEndedException if the input ends
+     */
+    public int askDrawCount() {
+        while (true) {
+            String answer = readLine("Enter your choice : ");
+            if (answer == null) {
+                throw new InputEndedException();
+            }
+            String trimmed = answer.trim();
+            if (trimmed.equals("1") || trimmed.equals("3")) {
+                return Integer.parseInt(trimmed);
+            }
+            display.showError("Please enter 1 or 3.");
+        }
+    }
+
+    /**
      * Asks which deck file to load. Repeats until a name is typed.
      *
      * @return the file name or path, or null when the input has ended
