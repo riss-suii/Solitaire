@@ -140,6 +140,8 @@ A deck is rejected if a card is badly written, appears twice, or the total is no
 8. Draw from the stock, only when nothing else is possible. After every draw it can turn the waste back into
    the stock; neither is done when no card in the talon could ever be played.
 
+When a rule finds several possible moves, it keeps the best one: the longest run for a King going to an empty column, the pile with the fewest hidden cards for a waste card or a flip target, and otherwise the higher-numbered pile.
+
 A game ends when it is won, when no move is left, when a position
 has repeated more than twice, or after 2,000 moves (see `PlayLimits`).
 
