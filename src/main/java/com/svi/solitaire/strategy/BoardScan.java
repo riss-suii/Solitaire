@@ -12,7 +12,9 @@ final class BoardScan {
 
     private static final int PILES = GameConstants.TABLEAU_PILE_COUNT;
 
-    /** Sees one whole-run move: a pile's face-up run that fits on another pile. */
+    /**
+     * Sees one whole-run move: a pile's face-up run that fits on another pile.
+     */
     @FunctionalInterface
     interface RunVisitor {
         void visit(int from, int to, TableauPile source, TableauPile target);
@@ -21,7 +23,9 @@ final class BoardScan {
     private BoardScan() {
     }
 
-    /** Offers the top waste card for its foundation when the foundation takes it and the test accepts it. */
+    /**
+     * Offers the top waste card for its foundation when the foundation takes it and the test accepts it.
+     */
     static void wasteToFoundation(Situation s, BestMove best, Predicate<Card> wanted) {
         Card card = s.state().getTalon().wasteTop();
         if (card != null && s.state().getFoundation().accepts(card) && wanted.test(card)) {
@@ -29,7 +33,9 @@ final class BoardScan {
         }
     }
 
-    /** Offers each pile's top card for its foundation when the foundation takes it and the test accepts it. */
+    /**
+     * Offers each pile's top card for its foundation when the foundation takes it and the test accepts it.
+     */
     static void tableauToFoundation(Situation s, BestMove best, Predicate<Card> wanted) {
         for (int pile = 0; pile < PILES; pile++) {
             Card card = s.pile(pile).getTop();
@@ -39,7 +45,9 @@ final class BoardScan {
         }
     }
 
-    /** Visits every pile's whole face-up run that fits on another pile (empty piles: only the first one). */
+    /**
+     * Visits every pile's whole face-up run that fits on another pile (empty piles: only the first one).
+     */
     static void wholeRuns(Situation s, RunVisitor visitor) {
         for (int from = 0; from < PILES; from++) {
             TableauPile source = s.pile(from);
@@ -56,7 +64,9 @@ final class BoardScan {
         }
     }
 
-    /** Offers every partial run that fits on another pile and uncovers a card the foundation can take. */
+    /**
+     * Offers every partial run that fits on another pile and uncovers a card the foundation can take.
+     */
     static void uncoveringRuns(Situation s, BestMove best) {
         for (int from = 0; from < PILES; from++) {
             TableauPile source = s.pile(from);
@@ -76,7 +86,9 @@ final class BoardScan {
         }
     }
 
-    /** Offers a pile's whole run (with no hidden cards under it) onto a non-empty pile, so the column empties. */
+    /**
+     * Offers a pile's whole run (with no hidden cards under it) onto a non-empty pile, so the column empties.
+     */
     static void emptyAColumn(Situation s, BestMove best) {
         BoardScan.wholeRuns(s, (from, to, source, target) -> {
             if (source.getFaceDownCount() == 0 && !target.isEmpty()) {
@@ -85,16 +97,26 @@ final class BoardScan {
         });
     }
 
-    /** Offers the top waste card to every pile that takes it: the empty pile (for a King) or the non-empty ones. */
-    static void wasteToTableau(Situation s, BestMove best, boolean intoEmpty) {
+    /**
+     * The waste card (only a King fits) goes into the first empty column.
+     */
+    static void wasteToEmptyPile(Situation s, BestMove best) {
         Card card = s.state().getTalon().wasteTop();
-        if (card == null) {
-            return;
+        int to = s.emptyPile();
+        if (card != null && to >= 0 && s.pile(to).accepts(card)) {
+            best.offer(BoardMove.wasteToTableau(to));
         }
+    }
+
+    /**
+     * The waste card goes onto a non-empty column, preferring the one with the fewest hidden cards.
+     */
+    static void wasteToBuiltPile(Situation s, BestMove best) {
+        Card card = s.state().getTalon().wasteTop();
+        if (card == null) return;
         for (int to = 0; to < PILES; to++) {
             TableauPile target = s.pile(to);
-            boolean usable = target.isEmpty() ? intoEmpty && to == s.emptyPile() : !intoEmpty;
-            if (usable && target.accepts(card)) {
+            if (!target.isEmpty() && target.accepts(card)) {
                 best.offer(BoardMove.wasteToTableau(to), -target.getFaceDownCount());
             }
         }

@@ -9,7 +9,7 @@ import com.svi.solitaire.models.BoardMove;
  */
 enum MoveRule {
 
-    /** A card that can never be needed in the tableau again goes to its foundation (rule 2). */
+    /** A card that can never be needed in the tableau again goes to its foundation, preferring the higher-numbered pile (rule 2). */
     FREE_TO_FOUNDATION {
         @Override
         void offer(Situation s, BestMove best) {
@@ -17,7 +17,7 @@ enum MoveRule {
             BoardScan.tableauToFoundation(s, best, card -> BoardAnalysis.isFree(s.state(), card));
         }
     },
-    /** A King with a stack on top of hidden cards goes into an empty column (rule 3). */
+    /** A King with a stack on top of hidden cards goes into an empty column, preferring the longest run (rule 3). */
     KING_STACK_TO_EMPTY {
         @Override
         void offer(Situation s, BestMove best) {
@@ -28,7 +28,7 @@ enum MoveRule {
             });
         }
     },
-    /** Move a whole face-up run onto another pile to turn a hidden card over (rule 1). */
+    /** Move a whole face-up run onto another pile to turn a hidden card over, preferring the higher-numbered source pile, then the target with fewer hidden cards (rule 1). */
     FLIP {
         @Override
         void offer(Situation s, BestMove best) {
@@ -43,10 +43,10 @@ enum MoveRule {
     WASTE_KING_TO_EMPTY {
         @Override
         void offer(Situation s, BestMove best) {
-            BoardScan.wasteToTableau(s, best, true);
+            BoardScan.wasteToEmptyPile(s, best);
         }
     },
-    /** Move a whole run away to empty a column, when a King is ready to fill it (rules 3 and 4). */
+    /** Move a whole run away to empty a column, when a King is ready to fill it, preferring the higher-numbered source pile (rules 3 and 4). */
     EMPTY_A_COLUMN {
         @Override
         void offer(Situation s, BestMove best) {
@@ -59,10 +59,10 @@ enum MoveRule {
     WASTE_TO_TABLEAU {
         @Override
         void offer(Situation s, BestMove best) {
-            BoardScan.wasteToTableau(s, best, false);
+            BoardScan.wasteToBuiltPile(s, best);
         }
     },
-    /** Stuck: a tableau card that might still be needed goes to the foundation anyway. */
+    /** Stuck: a tableau card that might still be needed goes to the foundation anyway, preferring the higher-numbered pile. */
     STUCK_TABLEAU_TO_FOUNDATION {
         @Override
         void offer(Situation s, BestMove best) {
@@ -80,7 +80,7 @@ enum MoveRule {
             }
         }
     },
-    /** Stuck: shift part of a run to uncover a card the foundation can take. */
+    /** Stuck: shift part of a run to uncover a card the foundation can take, preferring the higher-numbered source pile. */
     STUCK_UNCOVER {
         @Override
         void offer(Situation s, BestMove best) {
@@ -89,7 +89,7 @@ enum MoveRule {
             }
         }
     },
-    /** Stuck: empty a column even though no King is ready. */
+    /** Stuck: empty a column even though no King is ready, preferring the higher-numbered source pile. */
     STUCK_EMPTY_A_COLUMN {
         @Override
         void offer(Situation s, BestMove best) {
