@@ -4,16 +4,11 @@ import com.svi.solitaire.constants.GameConstants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
 
-import java.util.Objects;
-
 /**
  * An immutable playing card: a rank and a suit. Use {@code CardFactory} to get the shared instances.
  */
-public final class Card {
-
-    /** The rank of the card. */
+public class Card implements Comparable<Card> {
     private final Rank rank;
-    /** The suit of the card. */
     private final Suit suit;
 
     /**
@@ -32,7 +27,7 @@ public final class Card {
      *
      * @return the rank of the card
      */
-    public Rank rank() {
+    public Rank getRank() {
         return rank;
     }
 
@@ -41,7 +36,7 @@ public final class Card {
      *
      * @return the suit of the card
      */
-    public Suit suit() {
+    public Suit getSuit() {
         return suit;
     }
 
@@ -64,21 +59,38 @@ public final class Card {
     }
 
     /**
-     * Identity is rank + suit. Whether a card is face up is tracked by its tableau pile in GameState.
+     * Tells whether this card may be placed on another card in the tableau: opposite color and one rank lower.
+     *
+     * @param target the card at the top of the destination pile
+     * @return true if this card fits on the target
      */
-    @Override
-    public boolean equals(Object o) {
-        return o instanceof Card other && rank == other.rank && suit == other.suit;
+    public boolean canStackOn(Card target) {
+        return isRed() != target.isRed() && target.rank.getValue() == rank.getValue() + 1;
     }
 
     /**
-     * Returns a hash code based on rank and suit, consistent with {@link #equals(Object)}.
+     * Natural ordering: by suit in foundation order (hearts, diamonds, clubs, spades), then by rank from
+     * Ace to King. This is the order of a new deck, and it is consistent with {@link #equals(Object)}.
      *
-     * @return a hash code based on rank and suit
+     * @param other the card to compare with
+     * @return a negative number, zero or a positive number as this card sorts before, with or after the other
      */
     @Override
+    public int compareTo(Card other) {
+        return Integer.compare(id(), other.id());
+    }
+
+    /** Identity is rank + suit. Whether a card is face up is tracked by its tableau pile in GameState. */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Card other)) return false;
+        return rank == other.rank && suit == other.suit;
+    }
+
+    @Override
     public int hashCode() {
-        return Objects.hash(rank, suit);
+        return id();
     }
 
     /**
@@ -88,6 +100,6 @@ public final class Card {
      */
     @Override
     public String toString() {
-        return suit.getSymbol() + "-" + rank.getSymbol();
+        return this.suit.getSymbol() + "-" + this.rank.getSymbol();
     }
 }

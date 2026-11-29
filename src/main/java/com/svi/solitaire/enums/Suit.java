@@ -13,6 +13,9 @@ public enum Suit {
     /** Spades (black). */
     SPADES("S", false);
 
+    /** Cached copy of {@link #values()}, which would otherwise allocate a new array on every call. */
+    private static final Suit[] VALUES = values();
+
     private final String symbol;
     private final boolean red;
 
@@ -37,6 +40,17 @@ public enum Suit {
      */
     public boolean isRed() {
         return red;
+    }
+
+    /**
+     * Finds the suit by its ordinal (the foundation index).
+     *
+     * @param index the suit's ordinal, 0 to 3
+     * @return the matching suit
+     * @throws IndexOutOfBoundsException if the index is not 0 to 3
+     */
+    public static Suit fromIndex(int index) {
+        return VALUES[index];
     }
 
     /**

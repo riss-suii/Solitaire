@@ -58,6 +58,16 @@ public class Foundation {
     }
 
     /**
+     * Tells whether a card is the next one its foundation needs.
+     *
+     * @param card the card to place
+     * @return true if the card is one rank above the height of its suit's foundation
+     */
+    public boolean accepts(Card card) {
+        return card.getRank().getValue() == heights[card.getSuit().ordinal()] + 1;
+    }
+
+    /**
      * Adds the next card of a suit to its pile by raising the height by one.
      *
      * @param suit the suit of the pile
