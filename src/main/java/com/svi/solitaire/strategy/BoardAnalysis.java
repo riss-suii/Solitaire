@@ -90,7 +90,10 @@ static boolean isFree(GameState state, Card card) {
      */
     private static boolean anyTalonCard(GameState state, PlayerMemory memory, Predicate<Card> test) {
         Talon talon = state.getTalon();
-        int visibleEnd = memory.stockOrderKnown() ? talon.size() : talon.getPointer();
+        int visibleEnd = talon.getPointer();
+        if (memory.stockOrderKnown()) {
+            visibleEnd = talon.size();
+        }
         for (int i = 0; i < visibleEnd; i++) {     // plain loop: this runs for every move of every simulated game
             if (test.test(talon.getCard(i))) {
                 return true;

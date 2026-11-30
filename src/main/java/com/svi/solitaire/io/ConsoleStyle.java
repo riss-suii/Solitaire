@@ -1,7 +1,7 @@
 package com.svi.solitaire.io;
 
 import com.svi.solitaire.enums.Colors;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.enums.Suit;
 
 /** ANSI colors and text layout shared by the console classes. Colors can be switched off. */
 final class ConsoleStyle {
@@ -28,7 +28,10 @@ final class ConsoleStyle {
      * @return the colored text, or the text unchanged when colors are off
      */
     String style(Colors color, String text) {
-        return useColor ? color.colorize(text) : text;
+        if (useColor) {
+            return color.colorize(text);
+        }
+        return text;
     }
 
     /**
@@ -41,13 +44,16 @@ final class ConsoleStyle {
     }
 
     /**
-     * Returns the color of a card: red for hearts and diamonds, no color for clubs and spades.
+     * Returns the color of a suit: red for hearts and diamonds, no color for clubs and spades.
      *
-     * @param card the card
+     * @param suit the suit
      * @return the color to print it in
      */
-    static Colors colorOf(Card card) {
-        return card.isRed() ? Colors.RED : Colors.RESET;
+    static Colors colorOf(Suit suit) {
+        if (suit.isRed()) {
+            return Colors.RED;
+        }
+        return Colors.RESET;
     }
 
     /**
@@ -58,7 +64,10 @@ final class ConsoleStyle {
      * @return the text, padded with spaces up to the width
      */
     static String pad(String text, int width) {
-        return text.length() >= width ? text : text + " ".repeat(width - text.length());
+        if (text.length() >= width) {
+            return text;
+        }
+        return text + " ".repeat(width - text.length());
     }
 
     /**

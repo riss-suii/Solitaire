@@ -86,7 +86,11 @@ final class BoardRenderer {
         StringBuilder text = new StringBuilder();
         for (int i = waste - shown; i < waste; i++) {
             Card card = state.getTalon().getCard(i);
-            text.append(style.style(i == waste - 1 ? Colors.CYAN : ConsoleStyle.colorOf(card), cardCell(card)));
+            Colors color = ConsoleStyle.colorOf(card.getSuit());
+            if (i == waste - 1) {
+                color = Colors.CYAN;
+            }
+            text.append(style.style(color, cardCell(card)));
         }
         return text + " ".repeat(Math.max(0, WASTE_COLUMN_WIDTH - shown * CELL_WIDTH));
     }
@@ -97,9 +101,9 @@ final class BoardRenderer {
         for (Suit suit : FOUNDATION_ORDER) {
             Card top = state.getFoundation().top(suit);
             if (top == null) {
-                text.append(style.style(suit.isRed() ? Colors.RED : Colors.RESET, "[  " + suit.getSymbol() + " ]"));
+                text.append(style.style(ConsoleStyle.colorOf(suit), "[  " + suit.getSymbol() + " ]"));
             } else {
-                text.append(style.style(ConsoleStyle.colorOf(top), cardCell(top)));
+                text.append(style.style(ConsoleStyle.colorOf(top.getSuit()), cardCell(top)));
             }
         }
         return text.toString();
@@ -109,13 +113,16 @@ final class BoardRenderer {
     private String tableauCell(GameState state, int pile, int row) {
         int size = state.getTableauSize(pile);
         if (row >= size) {
-            return row == 0 ? style.style(Colors.GRAY, EMPTY_SLOT) : " ".repeat(CELL_WIDTH);
+            if (row == 0) {
+                return style.style(Colors.GRAY, EMPTY_SLOT);
+            }
+            return " ".repeat(CELL_WIDTH);
         }
         if (row < size - state.getFaceUpCount(pile)) {
             return style.style(Colors.GRAY, FACE_DOWN);
         }
         Card card = state.getTableauCard(pile, row);
-        return style.style(ConsoleStyle.colorOf(card), cardCell(card));
+        return style.style(ConsoleStyle.colorOf(card.getSuit()), cardCell(card));
     }
 
     /** Formats a card as {@code [ 4-H]} or {@code [10-H]}: right-aligned in four characters. */

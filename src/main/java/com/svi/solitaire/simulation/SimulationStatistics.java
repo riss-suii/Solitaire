@@ -58,6 +58,9 @@ public class SimulationStatistics {
      */
     public double getWinRate() {
         int games = getGamesPlayed();
-        return games == 0 ? 0 : 100.0 * getWins() / games;
+        if (games == 0) {
+            return 0;
+        }
+        return 100.0 * getWins() / games;
     }
 }

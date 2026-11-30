@@ -100,6 +100,10 @@ public class GameEngine {
             }
             events.afterMove(state);
         }
-        return new Outcome(rules.isWon(state) ? GameStatus.WON : GameStatus.LOST, moves);
+        GameStatus status = GameStatus.LOST;
+        if (rules.isWon(state)) {
+            status = GameStatus.WON;
+        }
+        return new Outcome(status, moves);
     }
 }

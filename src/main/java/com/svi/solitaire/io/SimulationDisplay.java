@@ -32,7 +32,11 @@ public class SimulationDisplay {
      */
     public void showHeader(int games, DrawMode drawMode, String shuffleName) {
         out.println();
-        out.println("  Simulating " + games + " game" + (games == 1 ? "" : "s")
+        String noun = " games";
+        if (games == 1) {
+            noun = " game";
+        }
+        out.println("  Simulating " + games + noun
                 + "  |  Draw " + drawMode.getCount() + "  |  " + shuffleName);
     }
 

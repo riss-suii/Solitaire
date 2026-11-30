@@ -54,7 +54,10 @@ public class Foundation {
      */
     public Card top(Suit suit) {
         int height = heights[suit.ordinal()];
-        return height == 0 ? null : CardFactory.of(RANKS[height - 1], suit);
+        if (height == 0) {
+            return null;
+        }
+        return CardFactory.of(RANKS[height - 1], suit);
     }
 
     /**
@@ -78,19 +81,6 @@ public class Foundation {
             throw new IllegalStateException("The " + suit + " foundation is already complete.");
         }
         heights[suit.ordinal()]++;
-    }
-
-    /**
-     * Removes the top card of a suit's pile by lowering the height by one.
-     *
-     * @param suit the suit of the pile
-     * @throws IllegalStateException if the pile is empty
-     */
-    public void pop(Suit suit) {
-        if (heights[suit.ordinal()] == 0) {
-            throw new IllegalStateException("The " + suit + " foundation is empty.");
-        }
-        heights[suit.ordinal()]--;
     }
 
     /**

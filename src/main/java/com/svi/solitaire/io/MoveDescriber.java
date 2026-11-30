@@ -25,7 +25,11 @@ final class MoveDescriber {
         this.rules = rules;
         wording.put(MoveType.DRAW, (move, state) -> {
             int drawn = rules.cardsToDraw(state);
-            return "Draw " + drawn + (drawn == 1 ? " card" : " cards") + " from the stock";
+            String noun = " cards";
+            if (drawn == 1) {
+                noun = " card";
+            }
+            return "Draw " + drawn + noun + " from the stock";
         });
         wording.put(MoveType.RECYCLE,
                 (move, state) -> "Stock is empty: waste turned back into the stock (no shuffle)");

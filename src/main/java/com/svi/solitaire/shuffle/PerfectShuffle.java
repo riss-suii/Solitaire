@@ -67,8 +67,12 @@ public final class PerfectShuffle implements ShuffleStrategy {
         int half = cards.size() / 2;
         List<Card> top = cards.subList(0, half);
         List<Card> bottom = cards.subList(half, cards.size());
-        List<Card> first = topHalfFirst ? top : bottom;
-        List<Card> second = topHalfFirst ? bottom : top;
+        List<Card> first = top;
+        List<Card> second = bottom;
+        if (!topHalfFirst) {
+            first = bottom;
+            second = top;
+        }
 
         List<Card> result = new ArrayList<>(cards.size());
         for (int i = 0; i < half; i++) {
@@ -80,6 +84,10 @@ public final class PerfectShuffle implements ShuffleStrategy {
 
     @Override
     public String getName() {
-        return baseName + " (" + rounds + (rounds == 1 ? " round)" : " rounds)");
+        String unit = " rounds)";
+        if (rounds == 1) {
+            unit = " round)";
+        }
+        return baseName + " (" + rounds + unit;
     }
 }

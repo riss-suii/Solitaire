@@ -64,7 +64,10 @@ public class Talon {
 
     /** {@return the top (playable) card of the waste, or null when the waste is empty} */
     public Card wasteTop() {
-        return pointer == 0 ? null : cards.get(pointer - 1);
+        if (pointer == 0) {
+            return null;
+        }
+        return cards.get(pointer - 1);
     }
 
     /**

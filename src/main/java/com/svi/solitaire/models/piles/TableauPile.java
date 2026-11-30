@@ -61,7 +61,10 @@ public class TableauPile {
 
     /** {@return the top (last) card, or null when the pile is empty} */
     public Card getTop() {
-        return size == 0 ? null : cards[size - 1];
+        if (size == 0) {
+            return null;
+        }
+        return cards[size - 1];
     }
 
     /**
@@ -72,7 +75,10 @@ public class TableauPile {
      * @return true if the card may be placed here
      */
     public boolean accepts(Card moving) {
-        return size == 0 ? moving.getRank() == Rank.KING : moving.canStackOn(cards[size - 1]);
+        if (size == 0) {
+            return moving.getRank() == Rank.KING;
+        }
+        return moving.canStackOn(cards[size - 1]);
     }
 
     /**
