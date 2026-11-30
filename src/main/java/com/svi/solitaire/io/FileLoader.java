@@ -97,12 +97,12 @@ public class FileLoader {
             StringTokenizer tokenizer = new StringTokenizer(line, ",");
             while (tokenizer.hasMoreTokens()) {
                 Card card = parseCard(tokenizer.nextToken().trim());
-                if (!seen.add(card)) {
-                    throw new DeckLoadException("Duplicate card detected: " + card + ".");
-                }
                 if (deck.count() == expected) {
                     throw new DeckLoadException("Too many cards in the deck (expected exactly "
                             + expected + ", but found more).");
+                }
+                if (!seen.add(card)) {
+                    throw new DeckLoadException("Duplicate card detected: " + card + ".");
                 }
                 deck.addCard(card);
             }
