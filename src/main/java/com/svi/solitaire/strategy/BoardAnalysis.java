@@ -29,7 +29,7 @@ final class BoardAnalysis {
         return -1;
 }
 
-/** Rule 2: Aces and 2s are never needed in the tableau; others only when both parents are already up. */
+/** Aces and 2s are never needed in the tableau; others only when both parents are already up. */
 static boolean isFree(GameState state, Card card) {
     int rank = card.getRank().getValue();
         if (rank <= 2) {
@@ -44,7 +44,7 @@ static boolean isFree(GameState state, Card card) {
     }
 
     /**
-     * Rules 3 and 4: is there a King that could fill an empty column? It may be in the waste, in the
+     * Is there a King that could fill an empty column? It may be in the waste, in the
      * stock (once its order is known), or at the bottom of a face-up run that sits on hidden cards.
      */
     static boolean isKingReady(GameState state, PlayerMemory memory) {

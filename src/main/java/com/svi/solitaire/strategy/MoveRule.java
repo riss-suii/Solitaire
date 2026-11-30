@@ -9,7 +9,7 @@ import com.svi.solitaire.model.BoardMove;
  */
 enum MoveRule {
 
-    /** A card that can never be needed in the tableau again goes to its foundation, preferring the higher-numbered pile (rule 2). */
+    /** A card that can never be needed in the tableau again goes to its foundation, preferring the higher-numbered pile. */
     FREE_TO_FOUNDATION {
         @Override
         void offer(Situation s, BestMove best) {
@@ -28,7 +28,7 @@ enum MoveRule {
             });
         }
     },
-    /** Move a whole face-up run onto another pile to turn a hidden card over, preferring the higher-numbered source pile, then the target with fewer hidden cards (rule 1). */
+    /** Move a whole face-up run onto another pile to turn a hidden card over, preferring the higher-numbered source pile, then the target with fewer hidden cards. */
     FLIP {
         @Override
         void offer(Situation s, BestMove best) {
@@ -39,14 +39,14 @@ enum MoveRule {
             });
         }
     },
-    /** A King from the waste goes into an empty column (rule 3). */
+    /** A King from the waste goes into an empty column. */
     WASTE_KING_TO_EMPTY {
         @Override
         void offer(Situation s, BestMove best) {
             BoardScan.wasteToEmptyPile(s, best);
         }
     },
-    /** Move a whole run away to empty a column, when a King is ready to fill it, preferring the higher-numbered source pile (rules 3 and 4). */
+    /** Move a whole run away to empty a column, when a King is ready to fill it, preferring the higher-numbered source pile. */
     EMPTY_A_COLUMN {
         @Override
         void offer(Situation s, BestMove best) {
@@ -98,7 +98,7 @@ enum MoveRule {
             }
         }
     },
-    /** Draw from the stock, the last resort (rule 5), unless no talon card could ever be played. */
+    /** Draw from the stock, the last resort, unless no talon card could ever be played. */
     DRAW {
         @Override
         void offer(Situation s, BestMove best) {
