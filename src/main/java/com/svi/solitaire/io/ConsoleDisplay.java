@@ -110,7 +110,7 @@ public class ConsoleDisplay {
         if (status == GameStatus.WON) {
             out.println(style.style(Colors.GREEN, ConsoleStyle.center("YOU WIN!  All 52 cards are on the foundations.")));
         } else {
-            out.println(style.style(Colors.YELLOW, ConsoleStyle.center("No winning line was found for this deal.")));
+            out.println(style.style(Colors.YELLOW, ConsoleStyle.center("YOU LOSE!  No move was left to play.")));
         }
         out.println(ConsoleStyle.center("Moves: " + moves + "    Cards on foundations: "
                 + finalState.getFoundation().total() + "/" + GameConstants.TOTAL_CARDS));
