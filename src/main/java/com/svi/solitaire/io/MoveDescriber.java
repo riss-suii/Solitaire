@@ -2,8 +2,8 @@ package com.svi.solitaire.io;
 
 import com.svi.solitaire.enums.MoveType;
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.models.BoardMove;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.BoardMove;
+import com.svi.solitaire.model.Card;
 import com.svi.solitaire.rules.GameRules;
 
 import java.util.EnumMap;

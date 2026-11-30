@@ -1,4 +1,4 @@
-package com.svi.solitaire.constants;
+package com.svi.solitaire.constant;
 
 /**
  * Fixed numbers that define a game of Klondike solitaire.

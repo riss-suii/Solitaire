@@ -1,10 +1,10 @@
 package com.svi.solitaire.game;
 
 import com.svi.solitaire.enums.DrawMode;
-import com.svi.solitaire.models.Deck;
+import com.svi.solitaire.model.Deck;
 
 /** One way of playing from the main menu. The launcher builds its menu from the modes it is given. */
-public interface GameMode {
+public interface GameModeIfc {
 
     /** {@return the text of this mode in the menu, without the number} */
     String menuLabel();

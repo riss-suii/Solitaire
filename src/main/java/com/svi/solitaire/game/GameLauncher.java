@@ -6,7 +6,7 @@ import com.svi.solitaire.io.DeckLoadException;
 import com.svi.solitaire.io.FileLoader;
 import com.svi.solitaire.io.InputHandler;
 import com.svi.solitaire.io.SimulationDisplay;
-import com.svi.solitaire.models.Deck;
+import com.svi.solitaire.model.Deck;
 import com.svi.solitaire.rules.GameRules;
 import com.svi.solitaire.shuffle.ShuffleFactory;
 import com.svi.solitaire.simulation.SimulationRunner;
@@ -31,7 +31,7 @@ public class GameLauncher {
     private final ConsoleDisplay view;
     private final InputHandler input;
     private final FileLoader fileLoader;
-    private final List<GameMode> modes;
+    private final List<GameModeIfc> modes;
 
     /**
      * Creates a launcher from its collaborators.
@@ -41,7 +41,7 @@ public class GameLauncher {
      * @param fileLoader     loads deck files
      * @param modes          the ways of playing, in menu order
      */
-    public GameLauncher(ConsoleDisplay view, InputHandler input, FileLoader fileLoader, List<GameMode> modes) {
+    public GameLauncher(ConsoleDisplay view, InputHandler input, FileLoader fileLoader, List<GameModeIfc> modes) {
         this.view = view;
         this.input = input;
         this.fileLoader = fileLoader;
@@ -97,7 +97,7 @@ public class GameLauncher {
 
             List<String> shuffleLabels = Arrays.stream(ShuffleOption.values()).map(ShuffleOption::label).toList();
             ShuffleOption shuffle = ShuffleOption.fromNumber(choose("SELECT SHUFFLE", shuffleLabels));
-            GameMode mode = modes.get(choose("SELECT MODE", modes.stream().map(GameMode::menuLabel).toList()) - 1);
+            GameModeIfc mode = modes.get(choose("SELECT MODE", modes.stream().map(GameModeIfc::menuLabel).toList()) - 1);
             mode.start(deck, drawMode, shuffle);
 
             view.showMenu("PLAY AGAIN?", "[1] Yes, same deck", "[2] Yes, load another deck file", "[0] Quit");

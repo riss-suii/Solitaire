@@ -24,7 +24,7 @@ public class ShuffleFactory {
      *
      * @return a shuffle that changes nothing
      */
-    public ShuffleStrategy none() {
+    public ShuffleStrategyIfc none() {
         return new NoShuffle();
     }
 
@@ -33,7 +33,7 @@ public class ShuffleFactory {
      *
      * @return a Fisher-Yates shuffle
      */
-    public ShuffleStrategy random() {
+    public ShuffleStrategyIfc random() {
         return new RandomShuffle(random);
     }
 
@@ -43,7 +43,7 @@ public class ShuffleFactory {
      * @param seed the seed of the new generator
      * @return a Fisher-Yates shuffle that always gives the same result for the same seed
      */
-    public ShuffleStrategy seeded(long seed) {
+    public ShuffleStrategyIfc seeded(long seed) {
         return new RandomShuffle(new Random(seed));
     }
 
@@ -53,7 +53,7 @@ public class ShuffleFactory {
      * @param rounds how many times the deck is shuffled
      * @return the shuffle
      */
-    public ShuffleStrategy perfectIn(int rounds) {
+    public ShuffleStrategyIfc perfectIn(int rounds) {
         return PerfectShuffle.in(rounds);
     }
 
@@ -63,7 +63,7 @@ public class ShuffleFactory {
      * @param rounds how many times the deck is shuffled
      * @return the shuffle
      */
-    public ShuffleStrategy perfectOut(int rounds) {
+    public ShuffleStrategyIfc perfectOut(int rounds) {
         return PerfectShuffle.out(rounds);
     }
 }

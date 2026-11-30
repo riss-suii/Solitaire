@@ -1,4 +1,4 @@
-package com.svi.solitaire.models;
+package com.svi.solitaire.model;
 
 import java.util.ArrayList;
 import java.util.Collections;

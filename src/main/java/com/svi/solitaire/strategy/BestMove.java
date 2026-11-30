@@ -1,6 +1,6 @@
 package com.svi.solitaire.strategy;
 
-import com.svi.solitaire.models.BoardMove;
+import com.svi.solitaire.model.BoardMove;
 
 /**
  * Keeps the best of the moves one rule offers. Moves are compared by two tie-breakers where the

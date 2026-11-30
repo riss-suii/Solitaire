@@ -4,13 +4,13 @@ import com.svi.solitaire.enums.DrawMode;
 import com.svi.solitaire.io.ConsoleDisplay;
 import com.svi.solitaire.io.InputHandler;
 import com.svi.solitaire.io.SimulationDisplay;
-import com.svi.solitaire.models.Deck;
+import com.svi.solitaire.model.Deck;
 import com.svi.solitaire.shuffle.ShuffleFactory;
 import com.svi.solitaire.simulation.SimulationRunner;
 import com.svi.solitaire.simulation.SimulationStatistics;
 
 /** The "run a simulation" mode: asks how many games and which shuffle, plays them and shows the statistics. */
-public class SimulationMode implements GameMode {
+public class SimulationMode implements GameModeIfc {
 
     private final SimulationRunner simulation;
     private final ShuffleFactory shuffles;

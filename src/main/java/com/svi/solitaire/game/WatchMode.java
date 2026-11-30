@@ -3,13 +3,13 @@ package com.svi.solitaire.game;
 import com.svi.solitaire.enums.DrawMode;
 import com.svi.solitaire.io.ConsoleDisplay;
 import com.svi.solitaire.io.InputHandler;
-import com.svi.solitaire.models.BoardMove;
-import com.svi.solitaire.models.Deck;
+import com.svi.solitaire.model.BoardMove;
+import com.svi.solitaire.model.Deck;
 import com.svi.solitaire.shuffle.ShuffleFactory;
-import com.svi.solitaire.shuffle.ShuffleStrategy;
+import com.svi.solitaire.shuffle.ShuffleStrategyIfc;
 
 /** The "watch one game" mode: asks how to shuffle and display, then plays the game on the console. */
-public class WatchMode implements GameMode {
+public class WatchMode implements GameModeIfc {
 
     private final GameEngine engine;
     private final GameInitializer initializer;
@@ -43,7 +43,7 @@ public class WatchMode implements GameMode {
     /** Deals one game with the chosen shuffle and plays it, printing every step. */
     @Override
     public void start(Deck deck, DrawMode drawMode, ShuffleOption shuffle) {
-        ShuffleStrategy strategy = shuffle.single(shuffles, input);
+        ShuffleStrategyIfc strategy = shuffle.single(shuffles, input);
         view.showMessage("Shuffle: " + strategy.getName() + "   |   Draw " + drawMode.getCount());
 
         view.showMenu("DISPLAY", "[1] Show the board after every move", "[2] Move list and final board only");
@@ -61,7 +61,7 @@ public class WatchMode implements GameMode {
         view.showMessage("Initial deal:");
         view.showBoard(state);
 
-        GameEngine.Listener listener = new GameEngine.Listener() {
+        GameEngine.ListenerIfc listener = new GameEngine.ListenerIfc() {
             @Override
             public void beforeMove(int number, BoardMove move, GameState current) {
                 view.showStep(number, move, current);

@@ -2,11 +2,11 @@ package com.svi.solitaire.simulation;
 
 import com.svi.solitaire.enums.DrawMode;
 import com.svi.solitaire.enums.GameStatus;
-import com.svi.solitaire.models.Deck;
+import com.svi.solitaire.model.Deck;
 import com.svi.solitaire.game.GameEngine;
 import com.svi.solitaire.game.GameInitializer;
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.shuffle.ShuffleStrategy;
+import com.svi.solitaire.shuffle.ShuffleStrategyIfc;
 
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntConsumer;
@@ -41,7 +41,7 @@ public class SimulationRunner {
      * @return the wins and losses of all games
      */
     public SimulationStatistics run(Deck startingDeck, int games, DrawMode drawMode,
-                                    IntFunction<ShuffleStrategy> shuffleFor,
+                                    IntFunction<ShuffleStrategyIfc> shuffleFor,
                                     IntConsumer progressListener) {
         SimulationStatistics stats = new SimulationStatistics();
         AtomicInteger finished = new AtomicInteger();

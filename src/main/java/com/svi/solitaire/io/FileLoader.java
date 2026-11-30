@@ -1,10 +1,10 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
-import com.svi.solitaire.models.Card;
-import com.svi.solitaire.models.Deck;
+import com.svi.solitaire.model.Card;
+import com.svi.solitaire.model.Deck;
 import com.svi.solitaire.util.CardFactory;
 
 import java.io.BufferedReader;

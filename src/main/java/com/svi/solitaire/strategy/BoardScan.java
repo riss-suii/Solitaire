@@ -1,9 +1,9 @@
 package com.svi.solitaire.strategy;
 
-import com.svi.solitaire.constants.GameConstants;
-import com.svi.solitaire.models.BoardMove;
-import com.svi.solitaire.models.Card;
-import com.svi.solitaire.models.piles.TableauPile;
+import com.svi.solitaire.constant.GameConstants;
+import com.svi.solitaire.model.BoardMove;
+import com.svi.solitaire.model.Card;
+import com.svi.solitaire.model.pile.TableauPile;
 
 import java.util.function.Predicate;
 
@@ -16,11 +16,8 @@ final class BoardScan {
      * Sees one whole-run move: a pile's face-up run that fits on another pile.
      */
     @FunctionalInterface
-    interface RunVisitor {
+    interface RunVisitorIfc {
         void visit(int from, int to, TableauPile source, TableauPile target);
-    }
-
-    private BoardScan() {
     }
 
     /**
@@ -48,7 +45,7 @@ final class BoardScan {
     /**
      * Visits every pile's whole face-up run that fits on another pile (empty piles: only the first one).
      */
-    static void wholeRuns(Situation s, RunVisitor visitor) {
+    static void wholeRuns(Situation s, RunVisitorIfc visitor) {
         for (int from = 0; from < PILES; from++) {
             TableauPile source = s.pile(from);
             if (source.getFaceUpCount() == 0) {

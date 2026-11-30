@@ -1,10 +1,10 @@
 package com.svi.solitaire.game;
 
-import com.svi.solitaire.constants.PlayLimits;
+import com.svi.solitaire.constant.PlayLimits;
 import com.svi.solitaire.io.ConsoleDisplay;
 import com.svi.solitaire.io.InputHandler;
 import com.svi.solitaire.shuffle.ShuffleFactory;
-import com.svi.solitaire.shuffle.ShuffleStrategy;
+import com.svi.solitaire.shuffle.ShuffleStrategyIfc;
 
 import java.util.function.IntFunction;
 
@@ -18,7 +18,7 @@ public enum ShuffleOption {
     /** A different random deal every time. */
     RANDOM("Random") {
         @Override
-        ShuffleStrategy single(ShuffleFactory shuffles, InputHandler input) {
+        ShuffleStrategyIfc single(ShuffleFactory shuffles, InputHandler input) {
             return shuffles.random();
         }
 
@@ -34,7 +34,7 @@ public enum ShuffleOption {
     /** Perfect in-shuffles, repeated a number of times. */
     PERFECT_IN("Perfect In") {
         @Override
-        ShuffleStrategy single(ShuffleFactory shuffles, InputHandler input) {
+        ShuffleStrategyIfc single(ShuffleFactory shuffles, InputHandler input) {
             return shuffles.perfectIn(askRounds(input));
         }
 
@@ -46,7 +46,7 @@ public enum ShuffleOption {
     /** Perfect out-shuffles, repeated a number of times. */
     PERFECT_OUT("Perfect Out") {
         @Override
-        ShuffleStrategy single(ShuffleFactory shuffles, InputHandler input) {
+        ShuffleStrategyIfc single(ShuffleFactory shuffles, InputHandler input) {
             return shuffles.perfectOut(askRounds(input));
         }
 
@@ -58,7 +58,7 @@ public enum ShuffleOption {
     /** The deck is dealt as loaded, so every game is the same. */
     NONE("No shuffle") {
         @Override
-        ShuffleStrategy single(ShuffleFactory shuffles, InputHandler input) {
+        ShuffleStrategyIfc single(ShuffleFactory shuffles, InputHandler input) {
             return shuffles.none();
         }
 
@@ -76,7 +76,7 @@ public enum ShuffleOption {
      * @param shuffleFor the shuffle for each game, by game number starting at 0
      * @param name       the name shown in the results
      */
-    public record Plan(int games, IntFunction<ShuffleStrategy> shuffleFor, String name) {
+    public record Plan(int games, IntFunction<ShuffleStrategyIfc> shuffleFor, String name) {
     }
 
     private final String label;
@@ -92,7 +92,7 @@ public enum ShuffleOption {
      * @param input    reads the user's answers
      * @return the shuffle to use
      */
-    abstract ShuffleStrategy single(ShuffleFactory shuffles, InputHandler input);
+    abstract ShuffleStrategyIfc single(ShuffleFactory shuffles, InputHandler input);
 
     /**
      * Plans a simulation. It may tell the user something and ask for the number of games.
@@ -124,7 +124,7 @@ public enum ShuffleOption {
     }
 
     /** A test where game {@code i} (from 0) uses {@code i + 1} perfect shuffles. */
-    private static Plan perfectPlan(IntFunction<ShuffleStrategy> byRounds, String name,
+    private static Plan perfectPlan(IntFunction<ShuffleStrategyIfc> byRounds, String name,
                                     InputHandler input, ConsoleDisplay view) {
         view.showMessage("Each game will use one more perfect shuffle than the previous game.");
         int games = input.askNumber("Enter the number of games to test : ", 1, PlayLimits.MAX_PERFECT_TEST_GAMES);

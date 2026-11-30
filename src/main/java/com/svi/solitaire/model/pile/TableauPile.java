@@ -1,8 +1,8 @@
-package com.svi.solitaire.models.piles;
+package com.svi.solitaire.model.pile;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.Rank;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 /**
  * One of the seven tableau piles. The cards are kept in order from the bottom of the pile to the

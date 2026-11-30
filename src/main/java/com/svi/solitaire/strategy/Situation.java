@@ -1,7 +1,7 @@
 package com.svi.solitaire.strategy;
 
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.models.piles.TableauPile;
+import com.svi.solitaire.model.pile.TableauPile;
 
 /**
  * Everything the rules need to know about the moment, worked out once per move: the board and what the

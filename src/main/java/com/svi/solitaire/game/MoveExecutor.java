@@ -1,10 +1,10 @@
 package com.svi.solitaire.game;
 
 import com.svi.solitaire.enums.MoveType;
-import com.svi.solitaire.models.BoardMove;
-import com.svi.solitaire.models.Card;
-import com.svi.solitaire.models.piles.TableauPile;
-import com.svi.solitaire.models.piles.Talon;
+import com.svi.solitaire.model.BoardMove;
+import com.svi.solitaire.model.Card;
+import com.svi.solitaire.model.pile.TableauPile;
+import com.svi.solitaire.model.pile.Talon;
 
 import java.util.EnumMap;
 import java.util.Map;

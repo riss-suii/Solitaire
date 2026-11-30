@@ -1,6 +1,6 @@
 package com.svi.solitaire.shuffle;
 
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Random;
 
 /** Fisher-Yates shuffle (via {@link Collections#shuffle}). The random source is injected so games can be seeded and reproduced. */
-public class RandomShuffle implements ShuffleStrategy {
+public class RandomShuffle implements ShuffleStrategyIfc {
 
     private final Random random;
 

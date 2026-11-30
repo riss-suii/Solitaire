@@ -1,4 +1,4 @@
-package com.svi.solitaire.constants;
+package com.svi.solitaire.constant;
 
 /**
  * Limits that keep games and simulations finite. They are choices of this program, not rules of

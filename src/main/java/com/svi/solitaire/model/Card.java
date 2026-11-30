@@ -1,6 +1,6 @@
-package com.svi.solitaire.models;
+package com.svi.solitaire.model;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
 
@@ -54,7 +54,7 @@ public final class Card implements Comparable<Card> {
      *
      * @return a unique id from 0 to 51 (used for hashing positions)
      */
-    public int id() {
+    public int getId() {
         return suit.ordinal() * GameConstants.CARDS_PER_SUIT + rank.ordinal();
     }
 
@@ -77,7 +77,7 @@ public final class Card implements Comparable<Card> {
      */
     @Override
     public int compareTo(Card other) {
-        return Integer.compare(id(), other.id());
+        return Integer.compare(getId(), other.getId());
     }
 
     /** Identity is rank + suit. Whether a card is face up is tracked by its tableau pile in GameState. */
@@ -90,7 +90,7 @@ public final class Card implements Comparable<Card> {
 
     @Override
     public int hashCode() {
-        return id();
+        return getId();
     }
 
     /**

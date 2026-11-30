@@ -1,4 +1,4 @@
-package com.svi.solitaire.models;
+package com.svi.solitaire.model;
 
 import com.svi.solitaire.enums.MoveType;
 

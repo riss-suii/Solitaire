@@ -1,10 +1,10 @@
-package com.svi.solitaire.models.piles;
+package com.svi.solitaire.model.pile;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.util.CardFactory;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 /**
  * The four foundation piles. Each one is built Ace to King in a single suit,

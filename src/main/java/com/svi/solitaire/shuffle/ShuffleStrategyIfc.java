@@ -1,11 +1,11 @@
 package com.svi.solitaire.shuffle;
 
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 import java.util.List;
 
 /** Strategy for reordering a deck. Implementations must not modify the input and return a new, modifiable list. */
-public interface ShuffleStrategy {
+public interface ShuffleStrategyIfc {
 
     /**
      * Reorders a list of cards.

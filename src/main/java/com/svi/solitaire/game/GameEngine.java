@@ -1,12 +1,12 @@
 package com.svi.solitaire.game;
 
-import com.svi.solitaire.constants.PlayLimits;
+import com.svi.solitaire.constant.PlayLimits;
 import com.svi.solitaire.enums.GameStatus;
 import com.svi.solitaire.enums.MoveType;
 import com.svi.solitaire.rules.GameRules;
 import com.svi.solitaire.strategy.PlayerMemory;
 import com.svi.solitaire.strategy.RuleBasedPlayer;
-import com.svi.solitaire.models.BoardMove;
+import com.svi.solitaire.model.BoardMove;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,7 +19,7 @@ import java.util.Optional;
 public class GameEngine {
 
     /** Called around every move (for the console display). Both methods do nothing by default. */
-    public interface Listener {
+    public interface ListenerIfc {
         /**
          * Called just before a move is applied.
          *
@@ -76,7 +76,7 @@ public class GameEngine {
      * @param listener told about every move, or null for none
      * @return how the game ended and how many moves were made
      */
-    public Outcome play(GameState state, Listener listener) {
+    public Outcome play(GameState state, ListenerIfc listener) {
         Listener events = listener == null ? SILENT : listener;
         Map<Long, Integer> visits = new HashMap<>();
         // true once the stock has been turned over: its order is known

@@ -1,7 +1,7 @@
-package com.svi.solitaire.models.piles;
+package com.svi.solitaire.model.pile;
 
-import com.svi.solitaire.constants.GameConstants;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.constant.GameConstants;
+import com.svi.solitaire.model.Card;
 
 import java.util.ArrayList;
 import java.util.Collections;

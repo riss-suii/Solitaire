@@ -1,6 +1,6 @@
 package com.svi.solitaire.shuffle;
 
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
  * </ul>
  * The shuffle can be repeated {@code rounds} times.
  */
-public final class PerfectShuffle implements ShuffleStrategy {
+public final class PerfectShuffle implements ShuffleStrategyIfc {
 
     private final int rounds;
     private final boolean topHalfFirst;

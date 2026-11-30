@@ -1,10 +1,10 @@
 package com.svi.solitaire.game;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.DrawMode;
-import com.svi.solitaire.models.Card;
-import com.svi.solitaire.models.Deck;
-import com.svi.solitaire.shuffle.ShuffleStrategy;
+import com.svi.solitaire.model.Card;
+import com.svi.solitaire.model.Deck;
+import com.svi.solitaire.shuffle.ShuffleStrategyIfc;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -28,7 +28,7 @@ public class GameInitializer {
      * @param drawMode     how many cards a draw turns over
      * @return the dealt game
      */
-    public GameState newGame(Deck startingDeck, ShuffleStrategy shuffle, DrawMode drawMode) {
+    public GameState newGame(Deck startingDeck, ShuffleStrategyIfc shuffle, DrawMode drawMode) {
         return deal(new Deck(shuffle.shuffle(startingDeck.getCards())), drawMode);
     }
 

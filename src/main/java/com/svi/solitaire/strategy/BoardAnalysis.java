@@ -1,12 +1,12 @@
 package com.svi.solitaire.strategy;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.models.Card;
-import com.svi.solitaire.models.piles.TableauPile;
-import com.svi.solitaire.models.piles.Talon;
+import com.svi.solitaire.model.Card;
+import com.svi.solitaire.model.pile.TableauPile;
+import com.svi.solitaire.model.pile.Talon;
 
 import java.util.function.Predicate;
 

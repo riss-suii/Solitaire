@@ -1,10 +1,10 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.constants.GameConstants;
-import com.svi.solitaire.enums.Colors;
+import com.svi.solitaire.constant.GameConstants;
+import com.svi.solitaire.enums.Color;
 import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,7 +73,7 @@ final class BoardRenderer {
             return ConsoleStyle.pad(EMPTY_SLOT, STOCK_COLUMN_WIDTH);
         }
         String count = " x" + state.getTalon().stockSize();
-        return style.style(Colors.GRAY, FACE_DOWN) + ConsoleStyle.pad(count, STOCK_COLUMN_WIDTH - CELL_WIDTH);
+        return style.style(Color.GRAY, FACE_DOWN) + ConsoleStyle.pad(count, STOCK_COLUMN_WIDTH - CELL_WIDTH);
     }
 
     /** The last cards of the waste (1 or 3 depending on draw mode); the playable top card is blue. */
@@ -86,9 +86,9 @@ final class BoardRenderer {
         StringBuilder text = new StringBuilder();
         for (int i = waste - shown; i < waste; i++) {
             Card card = state.getTalon().getCard(i);
-            Colors color = ConsoleStyle.colorOf(card.getSuit());
+            Color color = ConsoleStyle.colorOf(card.getSuit());
             if (i == waste - 1) {
-                color = Colors.CYAN;
+                color = Color.CYAN;
             }
             text.append(style.style(color, cardCell(card)));
         }
@@ -114,12 +114,12 @@ final class BoardRenderer {
         int size = state.getTableauSize(pile);
         if (row >= size) {
             if (row == 0) {
-                return style.style(Colors.GRAY, EMPTY_SLOT);
+                return style.style(Color.GRAY, EMPTY_SLOT);
             }
             return " ".repeat(CELL_WIDTH);
         }
         if (row < size - state.getFaceUpCount(pile)) {
-            return style.style(Colors.GRAY, FACE_DOWN);
+            return style.style(Color.GRAY, FACE_DOWN);
         }
         Card card = state.getTableauCard(pile, row);
         return style.style(ConsoleStyle.colorOf(card.getSuit()), cardCell(card));

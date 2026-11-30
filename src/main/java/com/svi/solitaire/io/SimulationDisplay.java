@@ -1,6 +1,6 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.enums.Colors;
+import com.svi.solitaire.enums.Color;
 import com.svi.solitaire.enums.DrawMode;
 import com.svi.solitaire.simulation.SimulationStatistics;
 
@@ -59,7 +59,7 @@ public class SimulationDisplay {
      */
     public void showStatistics(SimulationStatistics stats, DrawMode drawMode, String shuffleName) {
         out.println();
-        out.println(style.style(Colors.CYAN, ConsoleStyle.titleLine("SIMULATION RESULTS")));
+        out.println(style.style(Color.CYAN, ConsoleStyle.titleLine("SIMULATION RESULTS")));
         out.printf("  Draw mode          : Draw %d%n", drawMode.getCount());
         out.printf("  Shuffle            : %s%n", shuffleName);
         out.printf("  Games played       : %d%n", stats.getGamesPlayed());

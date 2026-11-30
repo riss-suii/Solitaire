@@ -1,10 +1,10 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.constants.GameConstants;
-import com.svi.solitaire.enums.Colors;
+import com.svi.solitaire.constant.GameConstants;
+import com.svi.solitaire.enums.Color;
 import com.svi.solitaire.enums.GameStatus;
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.models.BoardMove;
+import com.svi.solitaire.model.BoardMove;
 import com.svi.solitaire.rules.GameRules;
 
 import java.io.PrintStream;
@@ -37,11 +37,11 @@ public class ConsoleDisplay {
 
     /** Prints the title banner and the draw-mode menu. */
     public void displayMainMenu() {
-        out.println(style.style(Colors.CYAN, ConsoleStyle.titleLine("KLONDIKE SOLITAIRE")));
-        out.println(style.style(Colors.BOLD, "                 Every move counts. Every card has its place.\n"));
-        out.println(style.style(Colors.BOLD, "                               SELECT DRAW MODE \n"));
-        out.println(style.style(Colors.BOLD, "                               [1] Draw 1 Card"));
-        out.println(style.style(Colors.BOLD, "                               [3] Draw 3 Cards"));
+        out.println(style.style(Color.CYAN, ConsoleStyle.titleLine("KLONDIKE SOLITAIRE")));
+        out.println(style.style(Color.BOLD, "                 Every move counts. Every card has its place.\n"));
+        out.println(style.style(Color.BOLD, "                               SELECT DRAW MODE \n"));
+        out.println(style.style(Color.BOLD, "                               [1] Draw 1 Card"));
+        out.println(style.style(Color.BOLD, "                               [3] Draw 3 Cards"));
         out.println(style.rule());
     }
 
@@ -53,9 +53,9 @@ public class ConsoleDisplay {
      */
     public void showMenu(String title, String... options) {
         out.println(style.rule());
-        out.println(style.style(Colors.BOLD, ConsoleStyle.center(title)));
+        out.println(style.style(Color.BOLD, ConsoleStyle.center(title)));
         for (String option : options) {
-            out.println(style.style(Colors.BOLD, ConsoleStyle.center(option)));
+            out.println(style.style(Color.BOLD, ConsoleStyle.center(option)));
         }
         out.println(style.rule());
     }
@@ -102,9 +102,9 @@ public class ConsoleDisplay {
     public void showResult(GameStatus status, int moves, GameState finalState) {
         out.println(style.rule());
         if (status == GameStatus.WON) {
-            out.println(style.style(Colors.GREEN, ConsoleStyle.center("YOU WIN!  All 52 cards are on the foundations.")));
+            out.println(style.style(Color.GREEN, ConsoleStyle.center("YOU WIN!  All 52 cards are on the foundations.")));
         } else {
-            out.println(style.style(Colors.YELLOW, ConsoleStyle.center("YOU LOSE!  No move was left to play.")));
+            out.println(style.style(Color.YELLOW, ConsoleStyle.center("YOU LOSE!  No move was left to play.")));
         }
         out.println(ConsoleStyle.center("Moves: " + moves + "    Cards on foundations: "
                 + finalState.getFoundation().total() + "/" + GameConstants.TOTAL_CARDS));
@@ -126,7 +126,7 @@ public class ConsoleDisplay {
      * @param message the text after {@code Error: }
      */
     public void showError(String message) {
-        out.println(style.style(Colors.RED, "Error: " + message));
+        out.println(style.style(Color.RED, "Error: " + message));
     }
 
     /**
@@ -135,7 +135,7 @@ public class ConsoleDisplay {
      * @param text the question to print
      */
     public void prompt(String text) {
-        out.print(style.style(Colors.GREEN, text));
+        out.print(style.style(Color.GREEN, text));
         out.flush();
     }
 }

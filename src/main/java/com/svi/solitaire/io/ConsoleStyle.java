@@ -1,6 +1,6 @@
 package com.svi.solitaire.io;
 
-import com.svi.solitaire.enums.Colors;
+import com.svi.solitaire.enums.Color;
 import com.svi.solitaire.enums.Suit;
 
 /** ANSI colors and text layout shared by the console classes. Colors can be switched off. */
@@ -27,7 +27,7 @@ final class ConsoleStyle {
      * @param text  the text to color
      * @return the colored text, or the text unchanged when colors are off
      */
-    String style(Colors color, String text) {
+    String style(Color color, String text) {
         if (useColor) {
             return color.colorize(text);
         }
@@ -40,7 +40,7 @@ final class ConsoleStyle {
      * @return the rule, {@link #WIDTH} characters wide
      */
     String rule() {
-        return style(Colors.CYAN, "=".repeat(WIDTH));
+        return style(Color.CYAN, "=".repeat(WIDTH));
     }
 
     /**
@@ -49,11 +49,11 @@ final class ConsoleStyle {
      * @param suit the suit
      * @return the color to print it in
      */
-    static Colors colorOf(Suit suit) {
+    static Color colorOf(Suit suit) {
         if (suit.isRed()) {
-            return Colors.RED;
+            return Color.RED;
         }
-        return Colors.RESET;
+        return Color.RESET;
     }
 
     /**

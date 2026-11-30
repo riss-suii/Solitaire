@@ -1,6 +1,6 @@
 package com.svi.solitaire.game;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 
 /**
  * Computes a 64-bit fingerprint of a position, so the engine can notice that a position has come
@@ -41,7 +41,7 @@ public final class PositionHasher {
     /** Tag for the talon pointer. */
     private static final int POINTER_TAG = 4000;
 
-    /** Not instantiable: this class only holds a static method. */
+    /** Not instantiable: this class only holds static methods. */
     private PositionHasher() {
     }
 
@@ -52,27 +52,34 @@ public final class PositionHasher {
      * @return the fingerprint; equal positions always give equal values
      */
     public static long hash(GameState state) {
-        long h = SEED;
+        long fingerprint = SEED;
         for (int pile = 0; pile < PILES; pile++) {
-            h = mix(h, FACE_UP_TAG + state.getFaceUpCount(pile));
+            fingerprint = mix(fingerprint, FACE_UP_TAG + state.getFaceUpCount(pile));
             for (int i = 0; i < state.getTableauSize(pile); i++) {
-                // + 1 so that a card with id 0 still changes the hash
-                h = mix(h, state.getTableauCard(pile, i).id() + 1);
+                // + 1 so that a card with id 0 still changes the fingerprint
+                fingerprint = mix(fingerprint, state.getTableauCard(pile, i).getId() + 1);
             }
-            h = mix(h, PILE_END_TAG);
+            fingerprint = mix(fingerprint, PILE_END_TAG);
         }
         for (int suit = 0; suit < GameConstants.FOUNDATION_COUNT; suit++) {
-            h = mix(h, FOUNDATION_TAG + state.getFoundation().height(suit));
+            fingerprint = mix(fingerprint, FOUNDATION_TAG + state.getFoundation().height(suit));
         }
         for (int i = 0; i < state.getTalon().size(); i++) {
-            h = mix(h, state.getTalon().getCard(i).id() + 1);
+            fingerprint = mix(fingerprint, state.getTalon().getCard(i).getId() + 1);
         }
-        return mix(h, POINTER_TAG + state.getTalon().getPointer());
+        return mix(fingerprint, POINTER_TAG + state.getTalon().getPointer());
     }
 
-    private static long mix(long h, long v) {
-        long x = h ^ (v * SPREAD);
-        x = Long.rotateLeft(x, ROTATE_BITS) * SCRAMBLE;
-        return x ^ (x >>> FOLD_SHIFT);
+    /**
+     * Folds one value into the running fingerprint.
+     *
+     * @param fingerprint the fingerprint so far
+     * @param value       the value to add
+     * @return the new fingerprint
+     */
+    private static long mix(long fingerprint, long value) {
+        long scrambled = fingerprint ^ (value * SPREAD);
+        scrambled = Long.rotateLeft(scrambled, ROTATE_BITS) * SCRAMBLE;
+        return scrambled ^ (scrambled >>> FOLD_SHIFT);
     }
 }

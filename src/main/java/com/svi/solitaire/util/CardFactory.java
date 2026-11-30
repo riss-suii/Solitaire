@@ -2,7 +2,7 @@ package com.svi.solitaire.util;
 
 import com.svi.solitaire.enums.Rank;
 import com.svi.solitaire.enums.Suit;
-import com.svi.solitaire.models.Card;
+import com.svi.solitaire.model.Card;
 
 /**
  * Creates and hands out the 52 cards of a standard deck. Cards are immutable, so each rank and

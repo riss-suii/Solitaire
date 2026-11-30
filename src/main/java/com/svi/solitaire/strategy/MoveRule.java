@@ -1,6 +1,6 @@
 package com.svi.solitaire.strategy;
 
-import com.svi.solitaire.models.BoardMove;
+import com.svi.solitaire.model.BoardMove;
 
 /**
  * The player's rules, from most wanted to least wanted. The order of the constants <em>is</em> the

@@ -1,11 +1,11 @@
 package com.svi.solitaire.game;
 
-import com.svi.solitaire.constants.GameConstants;
+import com.svi.solitaire.constant.GameConstants;
 import com.svi.solitaire.enums.DrawMode;
-import com.svi.solitaire.models.Card;
-import com.svi.solitaire.models.piles.Foundation;
-import com.svi.solitaire.models.piles.TableauPile;
-import com.svi.solitaire.models.piles.Talon;
+import com.svi.solitaire.model.Card;
+import com.svi.solitaire.model.pile.Foundation;
+import com.svi.solitaire.model.pile.TableauPile;
+import com.svi.solitaire.model.pile.Talon;
 
 import java.util.List;
 

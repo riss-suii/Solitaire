@@ -1,7 +1,7 @@
 package com.svi.solitaire.strategy;
 
 import com.svi.solitaire.game.GameState;
-import com.svi.solitaire.models.BoardMove;
+import com.svi.solitaire.model.BoardMove;
 
 import java.util.Optional;
 
