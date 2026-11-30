@@ -24,7 +24,8 @@ public class RandomShuffle implements ShuffleStrategy {
     @Override
     public List<Card> shuffle(List<Card> cards) {
         List<Card> result = new ArrayList<>(cards);
-        Collections.shuffle(result, random);   // Fisher-Yates, driven by the injected Random
+        // Fisher-Yates, driven by the injected Random
+        Collections.shuffle(result, random);
         return result;
     }
 

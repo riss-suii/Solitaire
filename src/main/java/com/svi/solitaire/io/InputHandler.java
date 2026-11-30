@@ -69,7 +69,8 @@ public class InputHandler {
             if (answer == null) {
                 return null;
             }
-            answer = answer.trim().replace("\"", "");   // tolerate pasted "Copy as path" quotes
+            // tolerate pasted "Copy as path" quotes
+            answer = answer.trim().replace("\"", "");
             if (!answer.isEmpty()) {
                 return answer;
             }

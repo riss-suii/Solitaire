@@ -79,7 +79,8 @@ public class GameEngine {
     public Outcome play(GameState state, Listener listener) {
         Listener events = listener == null ? SILENT : listener;
         Map<Long, Integer> visits = new HashMap<>();
-        boolean stockSeen = false;       // true once the stock has been turned over: its order is known
+        // true once the stock has been turned over: its order is known
+        boolean stockSeen = false;
         int moves = 0;
 
         while (!rules.isWon(state) && moves < PlayLimits.MAX_GAME_MOVES) {

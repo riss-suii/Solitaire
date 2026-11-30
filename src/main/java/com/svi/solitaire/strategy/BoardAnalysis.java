@@ -94,7 +94,8 @@ static boolean isFree(GameState state, Card card) {
         if (memory.stockOrderKnown()) {
             visibleEnd = talon.size();
         }
-        for (int i = 0; i < visibleEnd; i++) {     // plain loop: this runs for every move of every simulated game
+        // plain loop: this runs for every move of every simulated game
+        for (int i = 0; i < visibleEnd; i++) {
             if (test.test(talon.getCard(i))) {
                 return true;
             }

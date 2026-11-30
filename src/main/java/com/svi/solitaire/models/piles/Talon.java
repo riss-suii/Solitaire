@@ -30,8 +30,6 @@ public class Talon {
     public Talon() {
     }
 
-    // ------------------------------------------------------------------ getters
-
     /**
      * Returns a read-only view of all talon cards: the waste first, then the stock.
      *
@@ -97,8 +95,6 @@ public class Talon {
         return cards.size() - pointer;
     }
 
-    // ------------------------------------------------------------------ setters
-
     /**
      * Replaces the contents of the talon. All cards start in the stock (the pointer goes back to 0),
      * and the first card is the next one drawn.
@@ -107,7 +103,8 @@ public class Talon {
      *                 including a view of this talon's own cards such as {@code getCards().subList(..)}
      */
     public void setCards(List<Card> newCards) {
-        List<Card> copy = List.copyOf(newCards);   // copy first: clearing below would empty a view of our own list
+        // copy first: clearing below would empty a view of our own list
+        List<Card> copy = List.copyOf(newCards);
         cards.clear();
         cards.addAll(copy);
         pointer = 0;

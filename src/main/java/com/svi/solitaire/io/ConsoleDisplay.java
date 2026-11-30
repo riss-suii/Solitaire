@@ -35,8 +35,6 @@ public class ConsoleDisplay {
         this.describer = new MoveDescriber(rules);
     }
 
-    // ------------------------------------------------------------------ menus
-
     /** Prints the title banner and the draw-mode menu. */
     public void displayMainMenu() {
         out.println(style.style(Colors.CYAN, ConsoleStyle.titleLine("KLONDIKE SOLITAIRE")));
@@ -61,8 +59,6 @@ public class ConsoleDisplay {
         }
         out.println(style.rule());
     }
-
-    // ------------------------------------------------------------------ board
 
     /**
      * Prints the header line for one step of the replay, e.g. {@code --- Step 14: Draw 3 cards from the stock ---}.
@@ -96,8 +92,6 @@ public class ConsoleDisplay {
         return describer.describe(move, state);
     }
 
-    // ---------------------------------------------------------------- results
-
     /**
      * Prints the end-of-game banner with the move count and cards on the foundations.
      *
@@ -116,8 +110,6 @@ public class ConsoleDisplay {
                 + finalState.getFoundation().total() + "/" + GameConstants.TOTAL_CARDS));
         out.println(style.rule());
     }
-
-    // ---------------------------------------------------------------- messages
 
     /**
      * Prints one line of plain text.

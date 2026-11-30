@@ -88,9 +88,8 @@ public class FileLoader {
     private Deck readCards(BufferedReader reader) throws IOException, DeckLoadException {
         int expected = GameConstants.TOTAL_CARDS;
         Deck deck = new Deck();
-        Set<Card> seen = new HashSet<>();   // O(1) duplicate check
-        String line;
-        while ((line = reader.readLine()) != null) {
+        Set<Card> seen = new HashSet<>();
+        for (String line = reader.readLine(); line != null; line = reader.readLine()) {
             if (line.trim().isEmpty()) {
                 continue;
             }
@@ -122,7 +121,8 @@ public class FileLoader {
      * @throws DeckLoadException if the text is not {@code SUIT-RANK} or uses an unknown suit or rank
      */
     private Card parseCard(String token) throws DeckLoadException {
-        String[] parts = token.split("-", -1);         // -1 keeps empty parts, so "D-" and "D-A-" are rejected
+        // -1 keeps empty parts, so "D-" and "D-A-" are rejected
+        String[] parts = token.split("-", -1);
         if (parts.length != 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
             throw new DeckLoadException("Invalid card \"" + token + "\" (expected SUIT-RANK, e.g. D-A).");
         }

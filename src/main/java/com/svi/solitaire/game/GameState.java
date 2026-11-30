@@ -37,8 +37,6 @@ public class GameState {
         }
     }
 
-    // ------------------------------------------------------------------ parts
-
     /**
      * Returns one tableau pile.
      *
@@ -63,8 +61,6 @@ public class GameState {
     public DrawMode getDrawMode() {
         return drawMode;
     }
-
-    // ---------------------------------------------------------------- tableau
 
     /**
      * Returns the number of cards in the pile, face up and face down.
@@ -107,8 +103,6 @@ public class GameState {
     public Card getTopTableauCard(int pile) {
         return tableau[pile].getTop();
     }
-
-    // ------------------------------------------------------------------ setup
 
     /**
      * Puts a card on top of a tableau pile during the initial deal.

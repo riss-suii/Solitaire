@@ -1,7 +1,6 @@
 package com.svi.solitaire.game;
 
 import com.svi.solitaire.enums.MoveType;
-import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.models.BoardMove;
 import com.svi.solitaire.models.Card;
 import com.svi.solitaire.models.piles.TableauPile;
@@ -46,7 +45,6 @@ public class MoveExecutor {
         handlers.get(move.type()).accept(state, move);
     }
 
-    // ------------------------------------------------------------------ talon
 
     /** Turns up to a draw's worth of cards from the stock onto the waste (fewer if the stock runs out). */
     private void draw(GameState state, BoardMove move) {
@@ -79,8 +77,6 @@ public class MoveExecutor {
         talon.setPointer(top);
         return card;
     }
-
-    // ------------------------------------------------- tableau and foundation
 
     private void tableauToFoundation(GameState state, BoardMove move) {
         TableauPile source = state.getTableauPile(move.from());

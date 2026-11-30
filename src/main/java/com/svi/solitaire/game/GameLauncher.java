@@ -82,13 +82,13 @@ public class GameLauncher {
         }
     }
 
-    // ------------------------------------------------------------------- menu
-
     /** Runs the menus until the user quits or the input ends. */
     public void run() {
-        Deck deck = promptForDeck();                      // loaded once; every new game reuses it
+        // loaded once; every new game reuses it
+        Deck deck = promptForDeck();
+        // promptForDeck returns null when the input ends
         if (deck == null) {
-            return;                                       // input ended
+            return;
         }
         int again;
         do {
@@ -106,7 +106,7 @@ public class GameLauncher {
                 deck = promptForDeck();
             }
             if (deck == null) {
-                return;                                   // input ended
+                return;
             }
         } while (again != 0);
         view.showMessage("Thanks for playing!");
