@@ -6,14 +6,17 @@ import com.svi.solitaire.enums.MoveType;
  * One single move.
  *
  * @param type  what kind of move
- * @param from  source tableau pile / foundation (suit ordinal); -1 when unused
- * @param to    destination tableau pile / foundation (suit ordinal); -1 when unused
+ * @param from  source tableau pile / foundation (suit ordinal); {@link #NO_PILE} when unused
+ * @param to    destination tableau pile / foundation (suit ordinal); {@link #NO_PILE} when unused
  * @param count number of cards moved (tableau-to-tableau runs); 1 otherwise
  */
 public record BoardMove(MoveType type, int from, int to, int count) {
 
-    private static final BoardMove DRAW = new BoardMove(MoveType.DRAW, -1, -1, 0);
-    private static final BoardMove RECYCLE = new BoardMove(MoveType.RECYCLE, -1, -1, 0);
+    /** Marks a source or destination that a move does not use. */
+    public static final int NO_PILE = -1;
+
+    private static final BoardMove DRAW = new BoardMove(MoveType.DRAW, NO_PILE, NO_PILE, 0);
+    private static final BoardMove RECYCLE = new BoardMove(MoveType.RECYCLE, NO_PILE, NO_PILE, 0);
 
     /**
      * Returns the move that draws from the stock.
@@ -40,7 +43,7 @@ public record BoardMove(MoveType type, int from, int to, int count) {
      * @return a move of the top waste card onto that pile
      */
     public static BoardMove wasteToTableau(int toPile) {
-        return new BoardMove(MoveType.WASTE_TO_TABLEAU, -1, toPile, 1);
+        return new BoardMove(MoveType.WASTE_TO_TABLEAU, NO_PILE, toPile, 1);
     }
 
     /**
@@ -50,7 +53,7 @@ public record BoardMove(MoveType type, int from, int to, int count) {
      * @return a move of the top waste card onto that foundation
      */
     public static BoardMove wasteToFoundation(int suitIndex) {
-        return new BoardMove(MoveType.WASTE_TO_FOUNDATION, -1, suitIndex, 1);
+        return new BoardMove(MoveType.WASTE_TO_FOUNDATION, NO_PILE, suitIndex, 1);
     }
 
     /**
