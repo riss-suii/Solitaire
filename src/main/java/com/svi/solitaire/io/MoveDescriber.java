@@ -34,14 +34,14 @@ final class MoveDescriber {
         wording.put(MoveType.RECYCLE,
                 (move, state) -> "Stock is empty: waste turned back into the stock (no shuffle)");
         wording.put(MoveType.WASTE_TO_TABLEAU,
-                (move, state) -> "Move " + card(move, state) + " from the waste to tableau " + (move.to() + 1));
+                (move, state) -> "Move " + card(move, state) + " from the waste to tableau " + (move.toPile() + 1));
         wording.put(MoveType.WASTE_TO_FOUNDATION,
                 (move, state) -> "Move " + card(move, state) + " from the waste to the foundation");
         wording.put(MoveType.TABLEAU_TO_FOUNDATION, (move, state) ->
-                "Move " + card(move, state) + " from tableau " + (move.from() + 1) + " to the foundation");
+                "Move " + card(move, state) + " from tableau " + (move.fromPile() + 1) + " to the foundation");
         wording.put(MoveType.TABLEAU_TO_TABLEAU, (move, state) ->
                 "Move " + card(move, state) + (move.count() > 1 ? " (+" + (move.count() - 1) + " more)" : "")
-                        + " from tableau " + (move.from() + 1) + " to tableau " + (move.to() + 1));
+                        + " from tableau " + (move.fromPile() + 1) + " to tableau " + (move.toPile() + 1));
     }
 
     /**

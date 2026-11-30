@@ -27,7 +27,7 @@ public class MoveExecutor {
         handlers.put(MoveType.DRAW, this::draw);
         handlers.put(MoveType.RECYCLE, this::recycle);
         handlers.put(MoveType.WASTE_TO_TABLEAU,
-                (state, move) -> state.getTableauPile(move.to()).addFaceUp(takeWasteTop(state.getTalon())));
+                (state, move) -> state.getTableauPile(move.toPile()).addFaceUp(takeWasteTop(state.getTalon())));
         handlers.put(MoveType.WASTE_TO_FOUNDATION,
                 (state, move) -> state.getFoundation().push(takeWasteTop(state.getTalon()).getSuit()));
         handlers.put(MoveType.TABLEAU_TO_FOUNDATION, this::tableauToFoundation);
@@ -79,15 +79,15 @@ public class MoveExecutor {
     }
 
     private void tableauToFoundation(GameState state, BoardMove move) {
-        TableauPile source = state.getTableauPile(move.from());
+        TableauPile source = state.getTableauPile(move.fromPile());
         Card card = source.removeTop();
         source.revealTopIfHidden();
         state.getFoundation().push(card.getSuit());
     }
 
     private void moveRun(GameState state, BoardMove move) {
-        TableauPile source = state.getTableauPile(move.from());
-        TableauPile target = state.getTableauPile(move.to());
+        TableauPile source = state.getTableauPile(move.fromPile());
+        TableauPile target = state.getTableauPile(move.toPile());
         Card[] run = new Card[move.count()];
         for (int i = run.length - 1; i >= 0; i--) {
             run[i] = source.removeTop();

@@ -48,7 +48,7 @@ public class GameEngine {
     public record Outcome(GameStatus status, int moves) {
     }
 
-    private static final Listener SILENT = new Listener() {
+    private static final ListenerIfc SILENT = new ListenerIfc() {
     };
 
     private final RuleBasedPlayer player;
@@ -77,7 +77,7 @@ public class GameEngine {
      * @return how the game ended and how many moves were made
      */
     public Outcome play(GameState state, ListenerIfc listener) {
-        Listener events = listener == null ? SILENT : listener;
+        ListenerIfc events = listener == null ? SILENT : listener;
         Map<Long, Integer> visits = new HashMap<>();
         // true once the stock has been turned over: its order is known
         boolean stockSeen = false;

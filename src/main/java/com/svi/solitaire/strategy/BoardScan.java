@@ -26,7 +26,7 @@ final class BoardScan {
     static void wasteToFoundation(Situation s, BestMove best, Predicate<Card> wanted) {
         Card card = s.state().getTalon().wasteTop();
         if (card != null && s.state().getFoundation().accepts(card) && wanted.test(card)) {
-            best.offer(BoardMove.wasteToFoundation(card.getSuit().ordinal()));
+            best.offer(BoardMove.wasteToFoundation());
         }
     }
 
@@ -37,7 +37,7 @@ final class BoardScan {
         for (int pile = 0; pile < PILES; pile++) {
             Card card = s.pile(pile).getTop();
             if (card != null && s.state().getFoundation().accepts(card) && wanted.test(card)) {
-                best.offer(BoardMove.tableauToFoundation(pile, card.getSuit().ordinal()), pile);
+                best.offer(BoardMove.tableauToFoundation(pile), pile);
             }
         }
     }

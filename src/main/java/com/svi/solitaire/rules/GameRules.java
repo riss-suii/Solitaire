@@ -25,9 +25,9 @@ public class GameRules {
         pickedUp.put(MoveType.RECYCLE, (state, move) -> null);
         pickedUp.put(MoveType.WASTE_TO_TABLEAU, (state, move) -> state.getTalon().wasteTop());
         pickedUp.put(MoveType.WASTE_TO_FOUNDATION, (state, move) -> state.getTalon().wasteTop());
-        pickedUp.put(MoveType.TABLEAU_TO_FOUNDATION, (state, move) -> state.getTopTableauCard(move.from()));
+        pickedUp.put(MoveType.TABLEAU_TO_FOUNDATION, (state, move) -> state.getTopTableauCard(move.fromPile()));
         pickedUp.put(MoveType.TABLEAU_TO_TABLEAU, (state, move) ->
-                state.getTableauCard(move.from(), state.getTableauSize(move.from()) - move.count()));
+                state.getTableauCard(move.fromPile(), state.getTableauSize(move.fromPile()) - move.count()));
     }
 
     /**

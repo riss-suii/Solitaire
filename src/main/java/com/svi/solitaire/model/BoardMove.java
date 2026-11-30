@@ -5,14 +5,14 @@ import com.svi.solitaire.enums.MoveType;
 /**
  * One single move.
  *
- * @param type  what kind of move
- * @param from  source tableau pile / foundation (suit ordinal); {@link #NO_PILE} when unused
- * @param to    destination tableau pile / foundation (suit ordinal); {@link #NO_PILE} when unused
- * @param count number of cards moved (tableau-to-tableau runs); 1 otherwise
+ * @param type     what kind of move
+ * @param fromPile source tableau pile; {@link #NO_PILE} when the move does not start from a pile
+ * @param toPile   destination tableau pile; {@link #NO_PILE} when the move does not end on a pile
+ * @param count    number of cards moved (tableau-to-tableau runs); 1 otherwise
  */
-public record BoardMove(MoveType type, int from, int to, int count) {
+public record BoardMove(MoveType type, int fromPile, int toPile, int count) {
 
-    /** Marks a source or destination that a move does not use. */
+    /** Marks a source or destination that is not a tableau pile. */
     public static final int NO_PILE = -1;
 
     private static final BoardMove DRAW = new BoardMove(MoveType.DRAW, NO_PILE, NO_PILE, 0);
@@ -47,13 +47,13 @@ public record BoardMove(MoveType type, int from, int to, int count) {
     }
 
     /**
-     * Returns a move of the top waste card onto that foundation.
+     * Returns a move of the top waste card onto its foundation. The foundation is the one for the
+     * card's suit, so the move does not need to say which.
      *
-     * @param suitIndex the ordinal of the suit whose foundation receives the card
-     * @return a move of the top waste card onto that foundation
+     * @return a move of the top waste card onto its foundation
      */
-    public static BoardMove wasteToFoundation(int suitIndex) {
-        return new BoardMove(MoveType.WASTE_TO_FOUNDATION, NO_PILE, suitIndex, 1);
+    public static BoardMove wasteToFoundation() {
+        return new BoardMove(MoveType.WASTE_TO_FOUNDATION, NO_PILE, NO_PILE, 1);
     }
 
     /**
@@ -69,13 +69,13 @@ public record BoardMove(MoveType type, int from, int to, int count) {
     }
 
     /**
-     * Returns a move of the top card of a pile onto its foundation.
+     * Returns a move of the top card of a pile onto its foundation. The foundation is the one for
+     * the card's suit, so the move does not need to say which.
      *
-     * @param fromPile  the source tableau pile
-     * @param suitIndex the ordinal of the suit whose foundation receives the card
+     * @param fromPile the source tableau pile
      * @return a move of the top card of a pile onto its foundation
      */
-    public static BoardMove tableauToFoundation(int fromPile, int suitIndex) {
-        return new BoardMove(MoveType.TABLEAU_TO_FOUNDATION, fromPile, suitIndex, 1);
+    public static BoardMove tableauToFoundation(int fromPile) {
+        return new BoardMove(MoveType.TABLEAU_TO_FOUNDATION, fromPile, NO_PILE, 1);
     }
 }
