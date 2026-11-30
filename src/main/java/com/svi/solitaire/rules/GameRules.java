@@ -2,7 +2,6 @@ package com.svi.solitaire.rules;
 
 import com.svi.solitaire.constants.GameConstants;
 import com.svi.solitaire.enums.MoveType;
-import com.svi.solitaire.enums.Suit;
 import com.svi.solitaire.game.GameState;
 import com.svi.solitaire.models.BoardMove;
 import com.svi.solitaire.models.Card;

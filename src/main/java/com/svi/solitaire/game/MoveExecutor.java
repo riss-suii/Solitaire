@@ -89,13 +89,6 @@ public class MoveExecutor {
         state.getFoundation().push(card.getSuit());
     }
 
-    private void foundationToTableau(GameState state, BoardMove move) {
-        Suit suit = Suit.fromIndex(move.from());
-        Card card = state.getFoundation().top(suit);
-        state.getFoundation().pop(suit);
-        state.getTableauPile(move.to()).addFaceUp(card);
-    }
-
     private void moveRun(GameState state, BoardMove move) {
         TableauPile source = state.getTableauPile(move.from());
         TableauPile target = state.getTableauPile(move.to());
