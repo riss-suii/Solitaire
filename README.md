@@ -17,7 +17,7 @@ and get win-rate statistics. Decks are loaded from a text file, so any deal can 
 
 ## Requirements
 
-- JDK 25 (`pom.xml` sets `maven.compiler.source` and `target` to 25)
+- JDK 25 (`pom.xml` sets `maven.compiler.release` to 25)
 - Maven 3.x (optional, you can also compile with `javac`)
 
 ## Build and run
@@ -150,18 +150,18 @@ has repeated more than twice, or after 2,000 moves (see `PlayLimits`).
 ```
 src/main/java/com/svi/solitaire
 ├── Main.java                 entry point
-├── constants/                GameConstants (game sizes), PlayLimits (move and simulation limits)
-├── enums/                    Suit, Rank, DrawMode, MoveType, GameStatus, Colors (ANSI codes)
-├── models/                   Card, Deck, BoardMove
-│   └── piles/                TableauPile, Foundation, Talon (stock + waste as a list and a pointer)
+├── constant/                 GameConstants (game sizes), PlayLimits (move and simulation limits)
+├── enums/                    Suit, Rank, DrawMode, MoveType, GameStatus, Color (ANSI codes)
+├── model/                    Card, Deck, BoardMove
+│   └── pile/                 TableauPile, Foundation, Talon (stock + waste as a list and a pointer)
 ├── rules/                    GameRules: what is legal, and when the game is won
-├── game/                     GameLauncher (menus), GameMode (a way of playing) with WatchMode and
+├── game/                     GameLauncher (menus), GameModeIfc (a way of playing) with WatchMode and
 │                             SimulationMode, ShuffleOption (the shuffle menu), GameEngine (plays one game),
 │                             GameInitializer (deal), GameState (the position), PositionHasher
 │                             (position fingerprint), MoveExecutor (applies moves, owns the talon logic)
 ├── strategy/                 RuleBasedPlayer (asks the rules in order) with MoveRule (the rules, most wanted
 │                             first), BoardScan, BoardAnalysis, Situation, BestMove and PlayerMemory
-├── shuffle/                  ShuffleStrategy, RandomShuffle, PerfectShuffle (in/out), NoShuffle, ShuffleFactory
+├── shuffle/                  ShuffleStrategyIfc, RandomShuffle, PerfectShuffle (in/out), NoShuffle, ShuffleFactory
 ├── simulation/               SimulationRunner, SimulationStatistics
 ├── io/                       ConsoleDisplay (menus, steps, results), BoardRenderer, MoveDescriber,
 │                             ConsoleStyle, SimulationDisplay, InputHandler, FileLoader, DeckLoadException
