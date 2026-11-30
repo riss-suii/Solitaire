@@ -15,8 +15,6 @@ public enum MoveType {
     /** Play the top card of a tableau pile onto its foundation. */
     TABLEAU_TO_FOUNDATION,
     /** Move a face-up card, or a run of them, from one tableau pile to another. */
-    TABLEAU_TO_TABLEAU,
-    /** Take the top card of a foundation back onto a tableau pile. */
-    FOUNDATION_TO_TABLEAU
+    TABLEAU_TO_TABLEAU
 }
 

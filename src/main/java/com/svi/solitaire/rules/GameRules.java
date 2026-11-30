@@ -29,8 +29,6 @@ public class GameRules {
         pickedUp.put(MoveType.TABLEAU_TO_FOUNDATION, (state, move) -> state.getTopTableauCard(move.from()));
         pickedUp.put(MoveType.TABLEAU_TO_TABLEAU, (state, move) ->
                 state.getTableauCard(move.from(), state.getTableauSize(move.from()) - move.count()));
-        pickedUp.put(MoveType.FOUNDATION_TO_TABLEAU,
-                (state, move) -> state.getFoundation().top(Suit.fromIndex(move.from())));
     }
 
     /**

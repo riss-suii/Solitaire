@@ -33,7 +33,6 @@ public class MoveExecutor {
                 (state, move) -> state.getFoundation().push(takeWasteTop(state.getTalon()).getSuit()));
         handlers.put(MoveType.TABLEAU_TO_FOUNDATION, this::tableauToFoundation);
         handlers.put(MoveType.TABLEAU_TO_TABLEAU, this::moveRun);
-        handlers.put(MoveType.FOUNDATION_TO_TABLEAU, this::foundationToTableau);
     }
 
     /**

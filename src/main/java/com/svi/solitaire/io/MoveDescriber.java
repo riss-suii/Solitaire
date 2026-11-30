@@ -35,8 +35,6 @@ final class MoveDescriber {
                 (move, state) -> "Move " + card(move, state) + " from the waste to the foundation");
         wording.put(MoveType.TABLEAU_TO_FOUNDATION, (move, state) ->
                 "Move " + card(move, state) + " from tableau " + (move.from() + 1) + " to the foundation");
-        wording.put(MoveType.FOUNDATION_TO_TABLEAU, (move, state) ->
-                "Move " + card(move, state) + " from the foundation to tableau " + (move.to() + 1));
         wording.put(MoveType.TABLEAU_TO_TABLEAU, (move, state) ->
                 "Move " + card(move, state) + (move.count() > 1 ? " (+" + (move.count() - 1) + " more)" : "")
                         + " from tableau " + (move.from() + 1) + " to tableau " + (move.to() + 1));
