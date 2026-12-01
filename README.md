@@ -126,7 +126,7 @@ A deck is rejected if a card is badly written, appears twice, or the total is no
 
 ## How the computer player decides
 
-`RuleBasedPlayer` scores every legal move and plays the best one. In order of priority:
+`RuleBasedPlayer` asks its rules in order and plays the first move a rule finds.
 
 1. Move "free" cards to the foundation (Aces, 2s, and any card that can no longer be needed in the tableau).
 2. Move a King with a stack into an empty column.
