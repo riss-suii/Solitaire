@@ -17,7 +17,7 @@ enum MoveRule {
             BoardScan.tableauToFoundation(s, best, card -> BoardAnalysis.isFree(s.state(), card));
         }
     },
-    /** A King with a stack on top of hidden cards goes into an empty column, preferring the longest run (rule 3). */
+    /** A King with a stack on top of hidden cards goes into an empty column, preferring the longest run. */
     KING_STACK_TO_EMPTY {
         @Override
         void offer(Situation s, BestMove best) {
